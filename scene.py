@@ -20,7 +20,12 @@ ap.add_argument('--out', default='out/copy.png')
 ap.add_argument('--size', default='864x1536')
 ap.add_argument('--samples', type=int, default=64)
 ap.add_argument('--exposure', type=float, default=0.84)
+ap.add_argument('--redness', type=float, default=0.6, help='eye redness 0..2')
+ap.add_argument('--roll', type=float, default=0.0, help='camera dutch tilt, degrees')
+ap.add_argument('--pitch', type=float, default=0.0)
+ap.add_argument('--yaw', type=float, default=0.0)
 args = ap.parse_args(argv)
+REDNESS = max(0.0, float(args.redness))
 
 import bpy, bmesh
 from mathutils import Vector, Euler, Quaternion
@@ -377,7 +382,7 @@ sc.render.filepath = args.out
 
 cd = bpy.data.cameras.new('cam'); cd.lens = 50.0; cd.sensor_width = 36.0; cd.sensor_fit = 'AUTO'; cd.clip_end = 200
 cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam
-cam.location = (0.0, -8.25, 1.99); cam.rotation_euler = Euler((math.pi / 2, 0.0, 0.0))
+cam.location = (0.0, -8.25, 1.99); cam.rotation_euler = Euler((math.pi / 2 + math.radians(args.pitch), math.radians(args.roll), math.radians(args.yaw)))
 focus = bpy.data.objects.new('focus', None); sc.collection.objects.link(focus); focus.location = (0.05, -0.65, 2.1)
 cd.dof.use_dof = True; cd.dof.focus_object = focus; cd.dof.aperture_fstop = 2.0
 
@@ -386,17 +391,22 @@ bg = w.node_tree.nodes.get('Background')
 bg.inputs['Color'].default_value = (0.010, 0.012, 0.026, 1.0); bg.inputs['Strength'].default_value = 1.0
 
 # ------------------------------------------------------------------ materials
-M_SKIN = clay('skin', '#e39a96', rough=0.5, sss=0.05, bump=0.38, scale=9.0, var=0.035)
-M_SKIN2 = clay('skin_girl', '#e6a08e', rough=0.5, sss=0.09, bump=0.38, scale=9.0, var=0.045)
-M_BLUSH = clay('blush', '#e65872', rough=0.55, sss=0.05, bump=0.3, scale=9.0, var=0.04)
-M_NOSE = clay('nose', '#e28286', rough=0.5, sss=0.08, bump=0.35, scale=9.0, var=0.04)
-M_EYE = mat('eyewhite', '#f8f3ee', rough=0.06, coat=1.0, coat_r=0.015, spec=0.6)
-M_IRIS_D = mat('iris_dark', '#123908', rough=0.45, spec=0.35)
-M_IRIS_B = mat('iris_bright', '#4e8f14', rough=0.45, spec=0.35)
+M_SKIN = clay('skin', '#e09c9c', rough=0.5, sss=0.05, bump=0.38, scale=9.0, var=0.035)
+M_SKIN2 = clay('skin_girl', '#e2a092', rough=0.5, sss=0.09, bump=0.38, scale=9.0, var=0.045)
+M_BLUSH = clay('blush', '#e26a80', rough=0.55, sss=0.05, bump=0.3, scale=9.0, var=0.04)
+M_NOSE = clay('nose', '#de9a9c', rough=0.5, sss=0.08, bump=0.35, scale=9.0, var=0.04)
+M_EYE = mat('eyewhite', '#efe7e4', rough=0.06, coat=1.0, coat_r=0.015, spec=0.6)
+M_IRIS_D = mat('iris_dark', '#1e4a0e', rough=0.45, spec=0.35)
+M_IRIS_B = mat('iris_bright', '#6fa826', rough=0.45, spec=0.35)
 M_PUPIL = mat('pupil', '#070605', rough=0.4, spec=0.15)
 M_GLINT = mat('glint', '#ffffff', rough=0.3, emit='#ffffff', es=3.2)
 M_RIM = clay('eyelid_rim', '#341430', rough=0.5, sss=0.03, bump=0.25, scale=10.0, var=0.06)
-M_BAG = clay('eyebag', '#d59a98', rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
+M_VEIN = mat('vein', '#c2465a', rough=0.45, spec=0.2)
+BAG_COL = '#c05a66' if REDNESS >= 1.2 else ('#dd9398' if REDNESS <= 0.5 else '#d5737e')
+BAG2_COL = '#c86070' if REDNESS >= 1.2 else '#d89396'
+M_BAGRED = clay('bag_red', BAG_COL, rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
+M_BAG2 = clay('bag2', BAG2_COL, rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
+M_BAG = clay('eyebag', BAG_COL if REDNESS >= 1.2 else '#d59a98', rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
 M_WRINK = clay('wrinkle', '#c38884', rough=0.55, bump=0.1, var=0.05)
 M_BROW = clay('brow', '#8a4d24', rough=0.5, sss=0.03, bump=0.35, scale=10.0, var=0.07)
 M_MOUTH = clay('mouth', '#5c1c2e', rough=0.5, bump=0.2, var=0.05)
@@ -407,9 +417,9 @@ M_TRIM = clay('trim_white', '#f8f2e4', rough=0.55, sss=0.05, bump=0.5, scale=11.
 M_GOLD = mat('gold', '#f0b020', rough=0.24, metal=0.95, spec=0.6)
 M_LIME = clay('jacket_lime', '#94c946', rough=0.5, sss=0.04, bump=0.45, scale=8.0, var=0.06)
 M_FEET = clay('feet_white', '#f2ece2', rough=0.55, sss=0.04, bump=0.4, scale=10.0, var=0.04)
-M_BOWL = clay('bowl_red', '#840a21', rough=0.24, sss=0.02, bump=0.16, scale=7.0, var=0.05, spec=0.42)
+M_BOWL = clay('bowl_red', '#7a0a24', rough=0.24, sss=0.02, bump=0.16, scale=7.0, var=0.05, spec=0.42)
 M_BOWLW = clay('bowl_white', '#ece4d5', rough=0.42, sss=0.03, bump=0.3, scale=9.0, var=0.03)
-M_SALAD_BASE = clay('mayo', '#e2cba2', rough=0.5, bump=0.5, scale=13.0, var=0.03)
+M_SALAD_BASE = clay('mayo', '#efe5cf', rough=0.5, bump=0.5, scale=13.0, var=0.03)
 M_POTATO = clay('potato', '#ead297', rough=0.5, bump=0.35, scale=14.0, var=0.06)
 M_POTATO2 = clay('potato2', '#e8cc86', rough=0.5, bump=0.35, scale=14.0, var=0.06)
 M_CARROT = clay('carrot', '#f05c04', rough=0.5, bump=0.35, scale=14.0, var=0.07)
@@ -420,6 +430,7 @@ M_CUC = clay('cucumber', '#84ae34', rough=0.5, bump=0.35, scale=14.0, var=0.07)
 M_EGG = clay('egg', '#f1bb1d', rough=0.5, bump=0.35, scale=14.0, var=0.05)
 M_WHITE = clay('cube_white', '#f3eddf', rough=0.5, bump=0.3, scale=14.0, var=0.03)
 M_DILL = clay('dill', '#2c8a24', rough=0.5, bump=0.2, var=0.08)
+M_POD = clay('pod', '#3f9430', rough=0.45, bump=0.2, scale=10.0, var=0.08)
 M_GIRLHAIR = clay('girlhair', '#c23c12', rough=0.5, sss=0.05, bump=0.5, scale=12.0, var=0.08)
 M_GIRLHAIR2 = clay('girlhair2', '#cf5424', rough=0.5, sss=0.05, bump=0.5, scale=12.0, var=0.08)
 M_GIRLHAIR3 = clay('girlhair3', '#a83010', rough=0.5, sss=0.05, bump=0.5, scale=12.0, var=0.08)
@@ -430,11 +441,12 @@ M_GIRL_PUP = mat('girl_pupil', '#070d14', rough=0.12, coat=0.7)
 M_FRAME = clay('frame_white', '#efe3d2', rough=0.5, bump=0.25, scale=5.0, var=0.04)
 M_GOLDTRIM = clay('gold_trim', '#d9a23a', rough=0.33, metal=0.85, bump=0.3, scale=22.0, var=0.08, sss=0.0)
 M_REDWOOD = wood('redwood', '#8c2f2b', '#5e1e20', rough=0.5, scale=1.6, axis='X', bump=0.2)
-M_REDBEAM = clay('red_beam', '#8f2d2c', rough=0.5, bump=0.25, scale=6.0, var=0.06)
-M_DARKMAROON = mat('dark_maroon', '#340907', rough=0.72, spec=0.04)
+M_REDBEAM = clay('red_beam', '#8c3a34', rough=0.5, bump=0.25, scale=6.0, var=0.06)
+M_UPPERWALL = clay('upper_wall', '#c9b49a', rough=0.6, bump=0.15, scale=6.0, var=0.04, sss=0.0)
+M_DARKMAROON = mat('dark_maroon', '#300807', rough=0.72, spec=0.04)
 M_TEAL = clay('teal', '#1b5a5b', rough=0.5, bump=0.3, scale=6.0, var=0.08)
 M_TEAL_D = mat('teal_dark', '#0e3b3e', rough=0.6)
-M_FLOOR = wood('floor_wood', '#260a20', '#07020d', rough=0.46, scale=2.6, axis='X', bump=0.15, coat=0.12, spec=0.35, tint='#b260b8')
+M_FLOOR = wood('floor_wood', '#2a0a24', '#0a0212', rough=0.46, scale=2.6, axis='X', bump=0.15, coat=0.12, spec=0.32, tint='#b458b0')
 M_FLOOR_ROOM = wood('floor_room', '#7c4020', '#4c2410', rough=0.55, scale=3.0, axis='X', bump=0.15, spec=0.25)
 M_BACKWALL = wood('backwall_wood', '#5c3324', '#3a2018', rough=0.65, scale=2.0, axis='Z', bump=0.1, spec=0.2)
 M_BATTEN = clay('batten', '#5f2c18', rough=0.55, bump=0.15, var=0.06)
@@ -487,7 +499,7 @@ for i, (ex, ey, ez, R) in enumerate(EYES):
     ec = Vector((ex, ey, ez))
     sph('eyeball%d' % i, ec, R, M_EYE)
     w = Vector((GAZE[i][0], -1.0, GAZE[i][1])).normalized()
-    for nm, rad, mm, fac in (('irisd%d' % i, 0.268, M_IRIS_D, 1.008), ('irisb%d' % i, 0.230, M_IRIS_B, 1.017), ('pup%d' % i, 0.152, M_PUPIL, 1.027)):
+    for nm, rad, mm, fac in (('irisd%d' % i, 0.268, M_IRIS_D, 1.008), ('irisb%d' % i, 0.230, M_IRIS_B, 1.017), ('pup%d' % i, 0.168, M_PUPIL, 1.027)):
         ang = math.degrees(math.asin(min(1.0, rad / R)))
         add(nm, cap_mesh2(ang), ec, w.to_track_quat('Z', 'Y').to_euler(), (R * fac,) * 3, mm)
     # highlights (white clay dots on the eye surface)
@@ -495,6 +507,27 @@ for i, (ex, ey, ez, R) in enumerate(EYES):
         dy = -math.sqrt(max(R * R - ox * ox - oz * oz, 0.01))
         d = Vector((ox, dy, oz)).normalized()
         sph('glint%d_%d' % (i, j), ec + d * (R * 1.012), (rr, rr, 0.013), M_GLINT, orient(d))
+    # bloodshot capillaries on the sclera (count and thickness driven by --redness)
+    rv = random.Random(70 + i)
+    up_ = Vector((0.0, 0.0, 1.0)); rx_ = w.cross(up_).normalized(); uy_ = rx_.cross(w).normalized()
+    nvein = 2 + int(round(5.0 * REDNESS))
+    for k in range(nvein):
+        az = math.radians(rv.choice((-1, 1)) * rv.uniform(15, 160))
+        a0 = math.radians(rv.uniform(58, 76)); a1 = math.radians(rv.uniform(40, 50))
+        wob = rv.uniform(-0.30, 0.30)
+        vpts = []
+        for j in range(8):
+            t = j / 7.0
+            a = a0 + (a1 - a0) * t
+            a_az = az + wob * t + 0.12 * math.sin(t * 6.0 + k * 1.7)
+            dv = (w * math.cos(a) + rx_ * math.sin(a) * math.cos(a_az) + uy_ * math.sin(a) * math.sin(a_az)).normalized()
+            vpts.append(tuple(ec + dv * (R * 1.006)))
+        vr = 0.0055 + 0.0045 * min(REDNESS, 2.0)
+        tube('vein%d_%d' % (i, k), vpts, vr, M_VEIN, res=3)
+        if k % 2 == 0:
+            a = a1 + math.radians(8); a_az = az + wob + rv.choice((-1, 1)) * 0.38
+            d2 = (w * math.cos(a) + rx_ * math.sin(a) * math.cos(a_az) + uy_ * math.sin(a) * math.sin(a_az)).normalized()
+            tube('veinb%d_%d' % (i, k), [vpts[4], tuple(ec + d2 * (R * 1.007))], vr * 0.72, M_VEIN, res=3)
 
 # eyelid rim: purple heart-shaped line hugging the eyeballs (measured from the reference)
 log('rims')
@@ -512,17 +545,35 @@ rim_s = smooth_pts(rim_pts, 72)
 tube('eyelid_rim', rim_s, 0.043, M_RIM, res=5)
 sph('rim_l', rim_s[0], 0.043, M_RIM); sph('rim_r', rim_s[-1], 0.043, M_RIM)
 
-# lower eye bags and creases
+# lower eye bags and creases: puffy pouch + double pink arcs + red lower lid rim
 def on_eye(x, z, yoff):
     yf = face_y(x, z) - 0.02
     ye = eye_front(x, z) - yoff
     return min(yf, ye)
-for i, bag in enumerate(([(160, 503), (180, 518), (205, 527), (232, 528), (255, 521), (270, 507)],
-                         [(336, 512), (354, 526), (378, 534), (404, 533), (424, 525), (438, 512)])):
+pouch = clay('pouch', '#dd9c9c', rough=0.55, sss=0.05, bump=0.2, scale=10.0, var=0.04)
+for i, (pex, pez) in enumerate(((-0.34, 2.162), (0.51, 2.122))):
+    pz_ = pez - 0.365
+    sph('pouch%d' % i, (pex, face_y(pex, pz_) - 0.030, pz_), (0.335, 0.105, 0.100), pouch)
+bags = (([(158, 500), (178, 515), (204, 524), (232, 525), (256, 519), (272, 505)],
+         [(166, 519), (186, 533), (210, 541), (236, 541), (258, 534), (276, 521)]),
+        ([(334, 509), (352, 523), (378, 531), (404, 530), (424, 522), (440, 508)],
+         [(340, 528), (358, 541), (382, 549), (406, 548), (428, 540), (444, 526)]))
+for i, (upper, lower) in enumerate(bags):
+    for j, arc in enumerate((upper, lower)):
+        pts = []
+        for (px, py) in arc:
+            x, z = P(px, py, -0.70); pts.append((x, on_eye(x, z, 0.018 if j == 0 else 0.024), z))
+        tube('eyebag%d_%d' % (i, j), smooth_pts(pts, 24), 0.022 if j == 0 else 0.025, M_BAG if j == 0 else M_BAG2, res=4)
+# red rim of the lower eyelid hugging the bottom of each eyeball
+for i, (ex, ey, ez, R) in enumerate(EYES):
     pts = []
-    for (px, py) in bag:
-        x, z = P(px, py, -0.70); pts.append((x, on_eye(x, z, 0.018), z))
-    tube('eyebag%d' % i, smooth_pts(pts, 24), 0.024, M_BAG, res=4)
+    for k in range(13):
+        tt = k / 12.0
+        ang = math.radians(196 + 148 * tt)
+        x = ex + R * 1.015 * math.cos(ang) * 0.97
+        z = ez + R * 1.015 * math.sin(ang) * 0.97
+        pts.append((x, min(face_y(x, z) - 0.032, eye_front(x, z, 1.07) - 0.014), z))
+    tube('lowlid%d' % i, smooth_pts(pts, 26), 0.014 + 0.006 * min(REDNESS, 2.0), M_BAGRED, res=3)
 # crow's feet at the outer corners
 for i, sgn in enumerate((-1, 1)):
     ex = -0.80 if sgn < 0 else 0.955
@@ -636,6 +687,10 @@ log('body')
 sph('torso', (0.085, 0.05, 0.80), (0.58, 0.46, 0.55), M_LIME)
 sph('sleeveL', (-0.835, -0.30, 0.75), (0.10, 0.21, 0.27), M_LIME, rot=(0, math.radians(-14), 0))
 sph('sleeveR', (0.875, -0.30, 0.77), (0.095, 0.20, 0.26), M_LIME, rot=(0, math.radians(14), 0))
+for nm, sx, rz in (('L', -0.845, -14), ('R', 0.885, 14)):
+    sph('cuff' + nm, (sx, -0.31, 0.505), (0.105, 0.205, 0.062), M_TRIM, rot=(0, math.radians(rz), 0))
+    sph('hand' + nm, (sx + (0.145 if nm == 'L' else -0.145), -0.36, 0.50), (0.085, 0.110, 0.105), M_SKIN)
+    add('snow' + nm, star_mesh(), (sx, -0.512, 0.84), (math.pi / 2, 0, 0), (0.052, 0.052, 0.12), M_TRIM)
 sph('footL', (-0.30, -0.02, 0.130), (0.160, 0.20, 0.130), M_FEET)
 sph('footR', (0.29, -0.02, 0.128), (0.150, 0.19, 0.125), M_FEET)
 
@@ -679,7 +734,7 @@ sph('salad_base', SC, SR, M_SALAD_BASE)
 CUBE = claycube_mesh()
 palette = [M_POTATO] * 24 + [M_WHITE] * 10 + [M_POTATO2] * 12 + [M_CARROT] * 32 + [M_HAM] * 16 + [M_CUC] * 24 + [M_EGG] * 12
 rs = random.Random(5)
-for k in range(360):
+for k in range(268):
     ct = rs.uniform(math.cos(math.radians(88)), 1.0)
     th = math.acos(ct); ph = rs.uniform(0, 2 * math.pi)
     d = Vector((math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)))
@@ -687,7 +742,7 @@ for k in range(360):
     rd = math.hypot((p.x - BX) / SCX, (p.y - SC.y) / SCY)
     if rd > 1.0:
         p.x = BX + (p.x - BX) / rd; p.y = SC.y + (p.y - SC.y) / rd
-    s = rs.uniform(0.052, 0.084)
+    s = rs.uniform(0.068, 0.102)
     add('cube%d' % k, CUBE, p, (rs.uniform(0, 3.1), rs.uniform(0, 3.1), rs.uniform(0, 3.1)),
         (s, s * rs.uniform(0.85, 1.1), s * rs.uniform(0.72, 0.95)), rs.choice(palette))
 for k in range(66):
@@ -712,7 +767,14 @@ for k in range(34):
         if rr > 0.92: rr = 0.92
         zz = SC.z + SR.z * math.sqrt(max(0.05, 1 - rr ** 2)) + 0.070 + 0.015 * math.sin(t * 9 + k)
         pts.append((x, y, zz))
-    tube('dill%d' % k, pts, 0.019, M_DILL, res=2)
+    tube('dill%d' % k, pts, 0.018, M_DILL, res=2)
+for k in range(12):
+    a0 = rs.uniform(0, 2 * math.pi); r0 = rs.uniform(0.0, 0.34)
+    ang = rs.uniform(0, math.pi); L = rs.uniform(0.24, 0.42)
+    px_ = BX + r0 * math.cos(a0); py_ = SC.y + r0 * 0.85 * math.sin(a0)
+    rr_ = min(0.90, math.hypot((px_ - BX) / SCX, (py_ - SC.y) / SCY))
+    zz_ = SC.z + SR.z * math.sqrt(max(0.05, 1 - rr_ * rr_)) + 0.080
+    sph('pod%d' % k, (px_, py_, zz_), (L * 0.5, 0.024, 0.019), M_POD, rot=(rs.uniform(-0.2, 0.2), rs.uniform(-0.15, 0.15), ang))
 
 # ================================================================== VERANDA
 log('veranda')
@@ -748,18 +810,19 @@ wbox('shelf_r3', 2.6, 3.0, 4.0, 4.9, 10.2, 10.5, clay('teal_mid', '#1a4c46', rou
 
 # window wall (front face y=7.05, thickness to 7.33)
 Y0, Y1 = 7.05, 7.33
-wbox('top_beam', -4.5, 4.7, 6.70, 7.10, Y0 - 0.03, Y1 + 0.02, M_FRAME)
-wbox('mid_beam', -4.5, 4.7, 5.76, 5.94, Y0 - 0.02, Y1 + 0.02, M_FRAME)
-wbox('red_band', -4.5, 4.7, 7.10, 7.60, Y0, Y0 + 0.32, M_REDBEAM)
-wbox('transom_dark', -4.5, 4.7, 5.94, 6.76, 7.10, 7.22, M_DARKMAROON)
+wbox('top_beam', -4.5, 4.7, 6.55, 7.03, Y0 - 0.03, Y1 + 0.02, M_FRAME)
+wbox('mid_beam', -4.5, 4.7, 5.74, 5.90, Y0 - 0.02, Y1 + 0.02, M_FRAME)
+wbox('red_band', -4.5, 4.7, 7.03, 7.19, Y0 - 0.02, Y0 + 0.34, M_REDBEAM)
+wbox('upper_wall', -4.7, 4.9, 7.19, 9.4, Y0 + 0.02, Y0 + 0.30, M_UPPERWALL)
+wbox('transom_dark', -4.5, 4.7, 5.90, 6.55, 7.10, 7.22, M_DARKMAROON)
 # posts
-wbox('postA', -2.72, -2.14, 0.0, 5.76, Y0, Y1, M_FRAME)
-wbox('postB', 1.51, 2.05, 0.0, 5.76, Y0 - 0.01, Y1, M_FRAME)
-wbox('postL', -4.6, -4.25, 0.0, 6.70, Y0, Y1, M_FRAME)
-wbox('postR', 4.45, 4.80, 0.0, 6.70, Y0, Y1, M_FRAME)
+wbox('postA', -2.72, -2.14, 0.0, 7.03, Y0, Y1, M_FRAME)
+wbox('postB', 1.51, 2.05, 0.0, 7.03, Y0 - 0.01, Y1, M_FRAME)
+wbox('postL', -4.6, -4.25, 0.0, 7.03, Y0, Y1, M_FRAME)
+wbox('postR', 4.45, 4.80, 0.0, 7.03, Y0, Y1, M_FRAME)
 # gold strips on the outer parts of the posts
-wbox('goldA', -2.645, -2.50, 0.0, 5.76, Y0 - 0.028, Y0 + 0.01, M_GOLDTRIM)
-wbox('goldB', 1.82, 2.005, 0.0, 5.76, Y0 - 0.028, Y0 + 0.01, M_GOLDTRIM)
+wbox('goldA', -2.645, -2.50, 0.0, 7.03, Y0 - 0.028, Y0 + 0.01, M_GOLDTRIM)
+wbox('goldB', 1.82, 2.005, 0.0, 7.03, Y0 - 0.028, Y0 + 0.01, M_GOLDTRIM)
 # sills
 wbox('sillL', -4.25, -2.73, 1.35, 1.90, 6.82, 7.45, M_FRAME)
 wbox('sillR', 2.06, 4.45, 1.33, 1.96, 6.82, 7.45, M_FRAME)
@@ -896,46 +959,40 @@ add('g_ministar', star_mesh(), (2.80, 8.60, 4.75), (math.pi / 2, 0, 0), (0.16, 0
 
 # ---------------------------------------------------------------- garland
 log('garland')
-sag = 0.32; anchors = [-3.9, -1.95, 0.0, 1.95, 3.9]
-GY_, GZ = 6.86, 7.42
-bulb_cols = ['#fff1d6', '#ffc4d4', '#c9f3e2', '#ffd9b3', '#ffffff', '#cfe6ff', '#fff1d6', '#ffc4d4']
-bulb_mats = [bulb_mat(c, 13.0) for c in bulb_cols]
+sag = 0.30; anchors = [-3.9, -1.95, 0.0, 1.95, 3.9]
+GY_, GZ = 6.86, 7.36
+bulb_cols = ['#fff4e0', '#ffe9c4', '#ffc0d2', '#fff4e0', '#ffe9c4', '#ffe1ee', '#fff4e0', '#ffc8d8']
+bulb_mats = [bulb_mat(c, 10.5) for c in bulb_cols]
 for si in range(len(anchors) - 1):
     xa, xb = anchors[si], anchors[si + 1]
     pts = []
     for k in range(17):
         t = k / 16.0
-        pts.append((xa + (xb - xa) * t, GY_, GZ - 4 * sag * t * (1 - t) + 0.02 * math.sin(k * 2.1 + si)))
-    tube('pine%d' % si, pts, 0.092, M_PINE, res=4)
+        pts.append((xa + (xb - xa) * t, GY_, GZ - 4 * sag * t * (1 - t) + 0.015 * math.sin(k * 2.1 + si)))
+    tube('pine%d' % si, pts, 0.040, M_PINE, res=4)
     rs2 = random.Random(100 + si)
-    for k in range(96):
-        t = rs2.random()
-        x = xa + (xb - xa) * t; z = GZ - 4 * sag * t * (1 - t)
-        dy = rs2.uniform(-0.12, 0.12); dz = rs2.uniform(-0.11, 0.12)
-        rr = rs2.uniform(0.045, 0.078)
-        sph('needle%d_%d' % (si, k), (x + rs2.uniform(-0.11, 0.11), GY_ + dy - 0.02, z + dz), (rr, rr, rr * 1.15),
-            M_PINE2 if k % 3 else M_PINE, rot=(rs2.uniform(0, 3), rs2.uniform(0, 3), rs2.uniform(0, 3)))
-    nb = 6
+    nb = 4
     for k in range(nb):
         t = (k + 0.5) / nb
         x = xa + (xb - xa) * t; z = GZ - 4 * sag * t * (1 - t)
         mm = bulb_mats[(si * nb + k) % len(bulb_mats)]
-        sph('bulb%d_%d' % (si, k), (x, GY_ - 0.13, z - 0.11), (0.052, 0.052, 0.098), mm)
-        sph('bulbcap%d_%d' % (si, k), (x, GY_ - 0.13, z - 0.005), (0.030, 0.030, 0.030), mat('bulbcap', '#e8dcc0', rough=0.5))
-    # round baubles hanging in the garland
-    orn_cols = [M_ORNA_PINK, M_ORNA_GREEN, M_ORNA_RED, M_GOLD, M_ORNA_PINK, M_ORNA_GREEN, M_GOLD, M_ORNA_RED]
-    for k in range(7):
-        t = (k + 0.35 + 0.25 * rs2.random()) / 7.0
+        sph('bulb%d_%d' % (si, k), (x, GY_ - 0.10, z - 0.13), (0.070, 0.066, 0.108), mm)
+        sph('bulbcap%d_%d' % (si, k), (x, GY_ - 0.10, z - 0.020), (0.036, 0.036, 0.030), mat('bulbcap', '#e8dcc0', rough=0.5))
+    # pine tufts only near the ends of each span (the garland is fluffy at the corners)
+    for k in range(26):
+        t = rs2.choice((rs2.uniform(0.0, 0.14), rs2.uniform(0.86, 1.0)))
         x = xa + (xb - xa) * t; z = GZ - 4 * sag * t * (1 - t)
-        rr = rs2.uniform(0.095, 0.135)
-        sph('gorn2_%d_%d' % (si, k), (x, GY_ - 0.10, z - 0.075 - rr * 0.35), rr, orn_cols[(si * 3 + k) % len(orn_cols)])
-# ornaments on the garland
-for nm, gx, gz, r, mm in (('gorn_gold1', -1.95, 7.36, 0.15, M_GOLD), ('gorn_pink1', -3.05, 7.38, 0.13, M_ORNA_PINK),
-                          ('gorn_gold2', 0.0, 7.35, 0.14, M_GOLD), ('gorn_green1', 0.98, 7.37, 0.12, M_ORNA_GREEN),
-                          ('gorn_gold3', 1.95, 7.36, 0.15, M_GOLD), ('gorn_pink2', 2.35, 7.40, 0.13, M_ORNA_PINK),
-                          ('gorn_red1', 2.92, 7.36, 0.15, M_ORNA_RED), ('gorn_gold4', 3.5, 7.38, 0.13, M_GOLD),
-                          ('gorn_green2', -0.9, 7.39, 0.11, M_ORNA_GREEN)):
-    sph(nm, (gx, GY_ - 0.10, gz), r, mm)
+        rr = rs2.uniform(0.05, 0.085)
+        sph('needle%d_%d' % (si, k), (x + rs2.uniform(-0.09, 0.09), GY_ + rs2.uniform(-0.10, 0.10), z + rs2.uniform(-0.10, 0.11)), (rr, rr, rr * 1.15),
+            M_PINE2 if k % 3 else M_PINE, rot=(rs2.uniform(0, 3), rs2.uniform(0, 3), rs2.uniform(0, 3)))
+# big pine balls + baubles at the corners (ref px 0..45 and 430..500)
+for nm, gx, gz, r, mm in (('cballL1', -2.84, 7.16, 0.215, M_PINE2), ('cballL2', -4.30, 7.24, 0.24, M_PINE),
+                          ('cballR1', 2.16, 7.02, 0.225, M_PINE2), ('cballR2', 4.42, 7.12, 0.23, M_PINE)):
+    sph(nm, (gx, GY_ - 0.02, gz), r, mm)
+for nm, gx, gz, r, mm in (('cbaub_pL', -2.82, 7.20, 0.085, M_ORNA_PINK), ('cbaub_gL', -2.66, 7.26, 0.075, M_GOLD),
+                          ('cbaub_pR', 2.02, 7.10, 0.095, M_ORNA_PINK), ('cbaub_gR', 2.24, 7.13, 0.080, M_GOLD),
+                          ('cbaub_rR', 2.50, 6.98, 0.090, M_ORNA_RED), ('cbaub_rL', -4.12, 7.18, 0.085, M_ORNA_PINK)):
+    sph(nm, (gx, GY_ - 0.16, gz), r, mm)
 # gold bauble hanging on the right post
 tube('thread_gold', [(1.93, 6.98, 5.76), (1.93, 6.98, 3.42)], 0.010, mat('thread', '#caa25a', rough=0.5))
 sph('hang_gold', (1.93, 6.98, 3.30), 0.12, M_GOLD)
@@ -963,8 +1020,9 @@ def point(name, loc, energy, color, radius=0.2):
     ld = bpy.data.lights.new(name, 'POINT'); ld.energy = energy; ld.color = color; ld.shadow_soft_size = radius
     o = bpy.data.objects.new(name, ld); sc.collection.objects.link(o); o.location = loc
     return o
-area('key', (-3.2, -5.2, 5.8), (0.08, 0.0, 2.0), 1150.0, 5.0, (1.0, 0.88, 0.76))
-area('fill', (3.8, -4.6, 2.8), (0.1, 0.0, 1.7), 320.0, 4.0, (1.0, 0.90, 0.88))
+area('key', (-3.2, -5.2, 5.8), (0.08, 0.0, 2.0), 1150.0, 5.0, (1.0, 0.92, 0.86))
+area('fill', (3.8, -4.6, 2.8), (0.1, 0.0, 1.7), 320.0, 4.0, (1.0, 0.93, 0.94))
+area('rimR', (2.7, 1.2, 3.2), (0.9, 0.0, 2.2), 190.0, 1.6, (1.0, 0.72, 0.45))
 area('rim', (0.8, 1.6, 6.4), (0.08, 0.0, 2.4), 360.0, 3.0, (1.0, 0.88, 0.76))
 area('front_low', (0.1, -5.5, 0.5), (0.1, -0.7, 0.9), 95.0, 3.0, (1.0, 0.90, 0.82))
 area('back_l', (-1.6, 1.1, 4.6), (-0.3, 0.0, 2.6), 140.0, 2.0, (1.0, 0.88, 0.80))
