@@ -3,18 +3,24 @@ Adds the golden heart-dot caption «НА НОВЫЙ ГОД» to the copy in the 
 Usage: python3 compose.py ref_frame.jpg copy.png out.jpg [--font Montserrat-Black.ttf]
 """
 import sys, argparse
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 ap = argparse.ArgumentParser()
 ap.add_argument('ref'); ap.add_argument('copy'); ap.add_argument('out')
 ap.add_argument('--font', default='fonts/Montserrat-Black.ttf')
 ap.add_argument('--no-caption', action='store_true')
+ap.add_argument('--sat', type=float, default=1.0, help='saturation boost of the copy')
+ap.add_argument('--contrast', type=float, default=1.0, help='contrast boost of the copy')
 args = ap.parse_args()
 
 PW, PH = 576, 1024
 ref = Image.open(args.ref).convert('RGB').resize((PW, PH), Image.LANCZOS)
 copy = Image.open(args.copy).convert('RGB')
 S = copy.width / float(PW)          # 1.5 for 864-wide renders
+if args.sat != 1.0:
+    copy = ImageEnhance.Color(copy).enhance(args.sat)
+if args.contrast != 1.0:
+    copy = ImageEnhance.Contrast(copy).enhance(args.contrast)
 
 # ---------------------------------------------------------------- caption on the copy
 if not args.no_caption:
