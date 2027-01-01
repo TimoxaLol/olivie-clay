@@ -468,9 +468,9 @@ def face_y(x, z, out=0.0):
     return min(_ey(HEAD_C, HEAD_R, x, z), _ey(JAW_C, JAW_R, x, z)) - out
 sph('head', HEAD_C, HEAD_R, M_SKIN)
 sph('jaw', JAW_C, JAW_R, M_SKIN)
-M_EAR = clay('ear', '#e39a92', rough=0.52, sss=0.06, bump=0.35, scale=9.0, var=0.04)
-sph('earL', (-0.985, 0.04, 2.29), (0.085, 0.115, 0.135), M_EAR, rot=(0, math.radians(10), 0))
-sph('earR', (1.005, 0.04, 2.27), (0.085, 0.115, 0.135), M_EAR, rot=(0, math.radians(-10), 0))
+M_EAR = clay('ear', '#e6a29e', rough=0.52, sss=0.06, bump=0.35, scale=9.0, var=0.04)
+sph('earL', (-0.945, 0.06, 2.28), (0.080, 0.110, 0.130), M_EAR, rot=(0, math.radians(10), 0))
+sph('earR', (0.965, 0.06, 2.26), (0.080, 0.110, 0.130), M_EAR, rot=(0, math.radians(-10), 0))
 
 # ---------------------------------------------------------------- eyes
 # (x, y, z, R): spheres embedded in the face, protruding forward
@@ -564,11 +564,11 @@ for (px, py) in mp:
 tube('mouth', smooth_pts(mpts, 22), 0.023, M_MOUTH, res=4)
 
 # cheeks blush
-for nm, px, py, sx, sz in (('blushL', 168, 547, 0.150, 0.125), ('blushR', 420, 534, 0.150, 0.125)):
+for nm, px, py, sx, sz in (('blushL', 180, 544, 0.130, 0.110), ('blushR', 412, 534, 0.130, 0.110)):
     x, z = P(px, py, -0.62)
-    y = face_y(x, z, out=0.016)
+    y = face_y(x, z, out=0.032)
     nrm = Vector(((x - HEAD_C.x) / HEAD_R.x ** 2, (y - HEAD_C.y) / HEAD_R.y ** 2, (z - HEAD_C.z) / HEAD_R.z ** 2)).normalized()
-    sph(nm, (x, y, z), (sx, 0.055, sz), M_BLUSH, orient(nrm))
+    sph(nm, (x, y, z), (sx, 0.060, sz), M_BLUSH, orient(nrm))
 
 # ---------------------------------------------------------------- hair
 log('hair')
@@ -578,7 +578,7 @@ def hair_y(x, z, out=0.0):
     return min(face_y(x, z), _ey(HAIR_C, HAIR_R, x, z)) - out
 # wavy swag locks across the forehead (thick clay ropes + lumps)
 locks = [
-    ([(-0.86, 3.06), (-0.68, 2.985), (-0.50, 3.05), (-0.32, 2.975), (-0.12, 3.04), (0.08, 2.97), (0.28, 3.03), (0.46, 2.965), (0.64, 3.03), (0.82, 2.975), (0.93, 3.04)], 0.090, 0),
+    ([(-0.86, 3.045), (-0.68, 2.97), (-0.50, 3.035), (-0.32, 2.96), (-0.12, 3.025), (0.08, 2.955), (0.28, 3.015), (0.46, 2.95), (0.64, 3.015), (0.82, 2.96), (0.93, 3.025)], 0.090, 0),
     ([(-0.80, 3.23), (-0.62, 3.15), (-0.42, 3.19), (-0.22, 3.13), (-0.02, 3.18), (0.18, 3.12), (0.38, 3.16), (0.58, 3.10), (0.76, 3.14), (0.90, 3.20)], 0.082, 1),
     ([(-0.62, 3.33), (-0.40, 3.28), (-0.18, 3.31), (0.06, 3.26), (0.30, 3.29), (0.52, 3.24), (0.70, 3.28)], 0.075, 0),
     ([(0.26, 2.975), (0.42, 2.945), (0.58, 2.97), (0.72, 2.945), (0.86, 2.975)], 0.082, 1),
@@ -657,9 +657,9 @@ lace_pts = []
 for k in range(97):
     a = math.radians(-96 + 192 * k / 96.0)
     rr = bowl_r(0.950) + 0.006
-    zz = 0.952 + 0.020 * math.cos(a * 30.0)
+    zz = 0.952 + 0.017 * math.cos(a * 30.0)
     lace_pts.append((BX + rr * math.sin(a), BY - rr * math.cos(a), zz))
-tube('lace_wave', lace_pts, 0.026, M_BOWLW, res=4)
+tube('lace_wave', lace_pts, 0.022, M_BOWLW, res=4)
 # white stars in a neat row around the bowl
 for i, (ang_deg, sr) in enumerate(((-64, 0.090), (-40, 0.078), (-17, 0.070), (5, 0.072), (28, 0.078), (52, 0.086), (74, 0.078))):
     a = math.radians(ang_deg)
