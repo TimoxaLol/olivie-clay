@@ -444,8 +444,8 @@ M_GIRL_PUP = mat('girl_pupil', '#070d14', rough=0.12, coat=0.7)
 M_FRAME = clay('frame_white', '#d8c8b4', rough=0.5, bump=0.25, scale=5.0, var=0.04)
 M_GOLDTRIM = clay('gold_trim', '#b0802c', rough=0.4, metal=0.7, bump=0.3, scale=22.0, var=0.08, sss=0.0)
 M_REDWOOD = wood('redwood', '#8c2f2b', '#5e1e20', rough=0.5, scale=1.6, axis='X', bump=0.2)
-M_REDBEAM = clay('red_beam', '#b04a40', rough=0.5, bump=0.25, scale=6.0, var=0.06)
-M_UPPERWALL = clay('upper_wall', '#a89078', rough=0.6, bump=0.15, scale=6.0, var=0.04, sss=0.0)
+M_REDBEAM = clay('red_beam', '#7a1c14', rough=0.5, bump=0.25, scale=6.0, var=0.06)
+M_UPPERWALL = clay('upper_wall', '#cfb99e', rough=0.6, bump=0.15, scale=6.0, var=0.04, sss=0.0)
 M_DARKMAROON = mat('dark_maroon', '#300807', rough=0.72, spec=0.04)
 M_TEAL = clay('teal', '#1b5a5b', rough=0.5, bump=0.3, scale=6.0, var=0.08)
 M_TEAL_D = mat('teal_dark', '#0e3b3e', rough=0.6)
@@ -515,30 +515,33 @@ for i, (ex, ey, ez, R) in enumerate(EYES):
         dy = -math.sqrt(max(R * R - ox * ox - oz * oz, 0.01))
         d = Vector((ox, dy, oz)).normalized()
         sph('glint%d_%d' % (i, j), ec + d * (R * 1.012), (rr, rr, 0.013), M_GLINT, orient(d))
-    # bloodshot capillaries: fine wiggly red threads at the inner corners (plus outer corner)
+    # bloodshot capillaries: thin wiggly red threads at the inner corner (+ one at the outer corner)
     rv = random.Random(70 + i)
     inner = 1.0 if ex < 0.0 else -1.0
-    nvein = 3 + int(round(3.0 * REDNESS))
-    vr = 0.0062 + 0.0042 * min(REDNESS, 2.0)
+    nvein = 2 + int(round(2.0 * REDNESS))
+    vr = 0.0050 + 0.0036 * min(REDNESS, 2.0)
     for k in range(nvein):
         side = inner if k < nvein - 1 else -inner
-        ang0 = (0.0 if side > 0 else math.pi) + side * rv.uniform(-0.85, 0.85) * (1 if side == inner else 0.4)
-        r0 = R * rv.uniform(0.80, 0.90); r1 = R * rv.uniform(0.585, 0.63)
-        wob = rv.uniform(0.10, 0.22) * rv.choice((-1, 1)); ph0 = rv.uniform(0, 6.28)
+        ang0 = (0.0 if side > 0 else math.pi) + side * rv.uniform(-0.75, 0.75) * (1 if side == inner else 0.45)
+        r0 = R * rv.uniform(0.82, 0.90); r1 = R * rv.uniform(0.60, 0.64)
+        wob = rv.uniform(0.05, 0.11) * rv.choice((-1, 1)); ph0 = rv.uniform(0, 6.28)
         vpts = []
-        for j in range(9):
-            t = j / 8.0
+        for j in range(11):
+            t = j / 10.0
             rr_ = r0 + (r1 - r0) * t
-            aa = ang0 + wob * math.sin(t * 5.2 + ph0)
+            aa = ang0 + wob * math.sin(t * 4.2 + ph0)
             dx_ = rr_ * math.cos(aa); dz_ = rr_ * math.sin(aa) * 0.80 - 0.05 * R
             dy_ = -math.sqrt(max(R * R - dx_ * dx_ - dz_ * dz_, 0.01))
             vpts.append((ex + dx_, ey + dy_ - 0.004, ez + dz_))
-        tube('vein%d_%d' % (i, k), vpts, vr, M_VEIN, res=3)
+        vs = smooth_pts(vpts, 22)
+        tube('vein%d_%d' % (i, k), vs, vr, M_VEIN, res=3)
         if k % 2 == 0:
-            aa = ang0 + rv.choice((-1, 1)) * rv.uniform(0.35, 0.5); rr_ = r1 + 0.035 * R
+            b0 = vs[11]; p0 = Vector(b0)
+            tep = 0.09 * rv.choice((-1, 1))
+            aa = ang0 + tep; rr_ = r1 + 0.04 * R
             dx_ = rr_ * math.cos(aa); dz_ = rr_ * math.sin(aa) * 0.80 - 0.05 * R
             dy_ = -math.sqrt(max(R * R - dx_ * dx_ - dz_ * dz_, 0.01))
-            tube('veinb%d_%d' % (i, k), [vpts[4], (ex + dx_, ey + dy_ - 0.004, ez + dz_)], vr * 0.72, M_VEIN, res=3)
+            tube('veinb%d_%d' % (i, k), smooth_pts([b0, tuple(p0 * 0.5 + Vector((ex + dx_, ey + dy_ - 0.004, ez + dz_)) * 0.5), (ex + dx_, ey + dy_ - 0.004, ez + dz_)], 8), vr * 0.75, M_VEIN, res=3)
 
 # eyelid rim: purple heart-shaped line hugging the eyeballs (measured from the reference)
 log('rims')
@@ -617,11 +620,11 @@ mc = [(259, 585), (275, 584), (296, 584), (317, 584), (333, 585)]
 tube('mouth_crease', smooth_pts([(P(px, py, -0.70)[0], face_y(P(px, py, -0.70)[0], P(px, py, -0.70)[1]) - 0.020, P(px, py, -0.70)[1]) for (px, py) in mc], 18), 0.006, M_MOUTHD, res=3)
 
 # cheeks blush (rosy clay discs, ref L ~ (146,553), R ~ (420,517))
-for nm, px, py, sx, sz in (('blushL', 162, 552, 0.150, 0.130), ('blushR', 402, 524, 0.150, 0.130)):
+for nm, px, py, sx, sz in (('blushL', 156, 556, 0.155, 0.135), ('blushR', 408, 520, 0.155, 0.135)):
     x, z = P(px, py, -0.62)
-    y = face_y(x, z, out=0.016)
+    y = face_y(x, z, out=0.0)
     nrm = Vector(((x - HEAD_C.x) / HEAD_R.x ** 2, (y - HEAD_C.y) / HEAD_R.y ** 2, (z - HEAD_C.z) / HEAD_R.z ** 2)).normalized()
-    sph(nm, (x, y, z), (sx, 0.040, sz), M_BLUSH, orient(nrm))
+    sph(nm, (x, y + 0.006, z), (sx, sz, 0.028), M_BLUSH, orient(nrm))
 
 # ---------------------------------------------------------------- hair
 log('hair')
@@ -814,11 +817,11 @@ wbox('shelf_r3', 2.6, 3.0, 4.0, 4.9, 10.2, 10.5, clay('teal_mid', '#1a4c46', rou
 
 # window wall (front face y=7.05, thickness to 7.33)
 Y0, Y1 = 7.05, 7.33
-wbox('top_beam', -4.5, 4.7, 6.68, 7.03, Y0 - 0.03, Y1 + 0.02, M_FRAME)
+wbox('top_beam', -4.5, 4.7, 6.725, 7.155, Y0 - 0.03, Y1 + 0.02, M_FRAME)
 wbox('mid_beam', -4.5, 4.7, 5.74, 5.90, Y0 - 0.02, Y1 + 0.02, M_FRAME)
-wbox('red_band', -4.5, 4.7, 7.01, 7.20, Y0 - 0.02, Y0 + 0.34, M_REDBEAM)
-wbox('upper_wall', -4.7, 4.9, 7.20, 9.4, Y0 + 0.02, Y0 + 0.30, M_UPPERWALL)
-wbox('transom_dark', -4.5, 4.7, 5.90, 6.68, 7.10, 7.22, M_DARKMAROON)
+wbox('red_band', -4.5, 4.7, 7.155, 7.348, Y0 - 0.02, Y0 + 0.34, M_REDBEAM)
+wbox('upper_wall', -4.7, 4.9, 7.348, 9.6, Y0 + 0.02, Y0 + 0.30, M_UPPERWALL)
+wbox('transom_dark', -4.5, 4.7, 5.90, 6.725, 7.10, 7.22, M_DARKMAROON)
 # posts
 wbox('postA', -2.72, -2.14, 0.0, 7.03, Y0, Y1, M_FRAME)
 wbox('postB', 1.51, 2.05, 0.0, 7.03, Y0 - 0.01, Y1, M_FRAME)
@@ -963,23 +966,27 @@ add('g_ministar', star_mesh(), (2.80, 8.60, 4.75), (math.pi / 2, 0, 0), (0.16, 0
 
 # ---------------------------------------------------------------- garland
 log('garland')
-anchors = [-3.30, -2.36, -0.66, 1.59, 3.42]
-GY_, GZ = 6.86, 7.47
+GY_ = 6.86
+def wp(px, py):
+    return ((px - 288.0) / 92.94, GY_, 1.99 + (512.0 - py) / 92.94)
+wire_ctrl = [wp(-30, 26), wp(75, 2), wp(150, 27), wp(220, 2), wp(325, 29), wp(435, 2), wp(560, 42), wp(610, 30)]
+wire_pts = smooth_pts(wire_ctrl, 160)
+tube('wire', wire_pts, 0.016, M_WIRE, res=4)
+# bulbs hung every ~0.33 world units along the wire
 bulb_cols = ['#f2d9a8', '#dbe9f5', '#ee9fb8', '#f2d9a8', '#dbe9f5', '#ee9fb8', '#f2d9a8', '#ee9fb8']
 bulb_mats = [bulb_mat(c, 3.6) for c in bulb_cols]
-bcount = 0
-for si in range(len(anchors) - 1):
-    xa, xb = anchors[si], anchors[si + 1]
-    L = xb - xa; sg = 0.11 * L * L
-    pts = [(xa + L * k / 16.0, GY_, GZ - 4 * sg * (k / 16.0) * (1 - k / 16.0)) for k in range(17)]
-    tube('wire%d' % si, pts, 0.017, M_WIRE, res=4)
-    nb = max(2, int(round(L / 0.33)))
-    for k in range(nb):
-        t = (k + 0.5) / nb
-        x = xa + L * t; z = GZ - 4 * sg * t * (1 - t)
-        mm = bulb_mats[bcount % len(bulb_mats)]; bcount += 1
-        sph('bulb%d_%d' % (si, k), (x, GY_ - 0.07, z - 0.118), (0.076, 0.070, 0.112), mm)
-        sph('bulbcap%d_%d' % (si, k), (x, GY_ - 0.07, z - 0.012), (0.034, 0.034, 0.032), mat('bulbcap', '#e8dcc0', rough=0.5))
+acc = 0.0; nxt = 0.180; bcount = 0
+for k in range(1, len(wire_pts)):
+    x0, _, z0 = wire_pts[k - 1]; x1, _, z1 = wire_pts[k]
+    seg = math.hypot(x1 - x0, z1 - z0)
+    while nxt <= acc + seg:
+        t = (nxt - acc) / max(seg, 1e-6)
+        x = x0 + (x1 - x0) * t; z = z0 + (z1 - z0) * t
+        mm = bulb_mats[bcount % len(bulb_mats)]
+        sph('bulb%d' % bcount, (x, GY_ - 0.07, z - 0.118), (0.076, 0.070, 0.112), mm)
+        sph('bulbcap%d' % bcount, (x, GY_ - 0.07, z - 0.014), (0.034, 0.034, 0.030), mat('bulbcap', '#e8dcc0', rough=0.5))
+        bcount += 1; nxt += 0.33
+    acc += seg
 # fluffy dark-pine clusters with baubles ONLY at the corners (ref px 0..75 and 430..576)
 rs4 = random.Random(404)
 clumps = [(-2.80, 7.22, 0.13), (-2.98, 7.12, 0.15), (-3.18, 7.22, 0.14), (-3.36, 7.10, 0.15), (-3.55, 7.22, 0.14), (-2.66, 7.06, 0.11),
