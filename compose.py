@@ -20,7 +20,7 @@ S = copy.width / float(PW)          # 1.5 for 864-wide renders
 if not args.no_caption:
     FONT_PATH = args.font
     TEXT = 'НА НОВЫЙ ГОД'
-    target_w = 418.0 * S
+    target_w = 412.0 * S
     sz = int(58 * S)
     for _ in range(40):
         f = ImageFont.truetype(FONT_PATH, sz)
@@ -34,7 +34,7 @@ if not args.no_caption:
     xs = [f.getlength(TEXT[:i]) for i in range(len(TEXT) + 1)]
     total = xs[-1]
     cx = 276.0 * S
-    cy_top = 737.0 * S            # top of capital letters in the reference (py 737)
+    cy_top = 741.0 * S            # top of capital letters in the reference (py 741)
     arch = 9.0 * S                # edges drop by arch px (gentle arch, like in the video)
     def pos(i):
         x = cx - total / 2 + xs[i]
