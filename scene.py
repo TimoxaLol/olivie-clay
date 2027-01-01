@@ -104,7 +104,7 @@ def clay(name, col, rough=0.52, sss=0.07, bump=0.45, scale=14.0, var=0.10, spec=
     _MATS[name] = m
     return m
 
-def wood(name, c1, c2, rough=0.5, scale=2.2, axis='X', bump=0.25, coat=0.0):
+def wood(name, c1, c2, rough=0.5, scale=2.2, axis='X', bump=0.25, coat=0.0, spec=0.5, tint=None):
     if name in _MATS: return _MATS[name]
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; b = nt.nodes.get('Principled BSDF')
@@ -125,6 +125,11 @@ def wood(name, c1, c2, rough=0.5, scale=2.2, axis='X', bump=0.25, coat=0.0):
     nt.links.new(wv.outputs['Fac'], cr.inputs['Fac'])
     nt.links.new(cr.outputs['Color'], b.inputs['Base Color'])
     b.inputs['Roughness'].default_value = rough
+    try: b.inputs['Specular IOR Level'].default_value = spec
+    except Exception: pass
+    if tint is not None:
+        try: b.inputs['Specular Tint'].default_value = hx(tint)
+        except Exception: pass
     if coat:
         try:
             b.inputs['Coat Weight'].default_value = coat; b.inputs['Coat Roughness'].default_value = 0.25
@@ -391,29 +396,29 @@ M_IRIS_B = mat('iris_bright', '#4e8f14', rough=0.45, spec=0.35)
 M_PUPIL = mat('pupil', '#070605', rough=0.4, spec=0.15)
 M_GLINT = mat('glint', '#ffffff', rough=0.3, emit='#ffffff', es=3.2)
 M_RIM = clay('eyelid_rim', '#341430', rough=0.5, sss=0.03, bump=0.25, scale=10.0, var=0.06)
-M_BAG = clay('eyebag', '#c67c82', rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
+M_BAG = clay('eyebag', '#d59a98', rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
 M_WRINK = clay('wrinkle', '#c38884', rough=0.55, bump=0.1, var=0.05)
 M_BROW = clay('brow', '#8a4d24', rough=0.5, sss=0.03, bump=0.35, scale=10.0, var=0.07)
 M_MOUTH = clay('mouth', '#5c1c2e', rough=0.5, bump=0.2, var=0.05)
-M_HAIR = clay('hair_blonde', '#f3cf74', rough=0.5, sss=0.05, bump=0.35, scale=8.0, var=0.05)
-M_HAIR2 = clay('hair_blonde2', '#eec566', rough=0.5, sss=0.05, bump=0.35, scale=8.0, var=0.05)
+M_HAIR = clay('hair_blonde', '#eac368', rough=0.5, sss=0.05, bump=0.35, scale=8.0, var=0.05)
+M_HAIR2 = clay('hair_blonde2', '#e2b757', rough=0.5, sss=0.05, bump=0.35, scale=8.0, var=0.05)
 M_HAT = clay('hat_pink', '#cf2963', rough=0.5, sss=0.07, bump=0.4, scale=7.0, var=0.06)
 M_TRIM = clay('trim_white', '#f8f2e4', rough=0.55, sss=0.05, bump=0.5, scale=11.0, var=0.04)
 M_GOLD = mat('gold', '#f0b020', rough=0.24, metal=0.95, spec=0.6)
 M_LIME = clay('jacket_lime', '#94c946', rough=0.5, sss=0.04, bump=0.45, scale=8.0, var=0.06)
 M_FEET = clay('feet_white', '#f2ece2', rough=0.55, sss=0.04, bump=0.4, scale=10.0, var=0.04)
-M_BOWL = clay('bowl_red', '#7a0820', rough=0.15, sss=0.02, bump=0.16, scale=7.0, var=0.05, spec=0.7)
+M_BOWL = clay('bowl_red', '#820a22', rough=0.20, sss=0.02, bump=0.16, scale=7.0, var=0.05, spec=0.55)
 M_BOWLW = clay('bowl_white', '#ece4d5', rough=0.42, sss=0.03, bump=0.3, scale=9.0, var=0.03)
-M_SALAD_BASE = clay('mayo', '#f0dcbb', rough=0.5, bump=0.5, scale=13.0, var=0.03)
-M_POTATO = clay('potato', '#f4e0ae', rough=0.5, bump=0.35, scale=14.0, var=0.06)
-M_POTATO2 = clay('potato2', '#efd58f', rough=0.5, bump=0.35, scale=14.0, var=0.06)
+M_SALAD_BASE = clay('mayo', '#e7d2ab', rough=0.5, bump=0.5, scale=13.0, var=0.03)
+M_POTATO = clay('potato', '#efd9a2', rough=0.5, bump=0.35, scale=14.0, var=0.06)
+M_POTATO2 = clay('potato2', '#e8cc86', rough=0.5, bump=0.35, scale=14.0, var=0.06)
 M_CARROT = clay('carrot', '#f05c04', rough=0.5, bump=0.35, scale=14.0, var=0.07)
 M_HAM = clay('ham', '#e9666c', rough=0.5, bump=0.35, scale=14.0, var=0.07)
 M_PEA = clay('pea', '#58b422', rough=0.4, bump=0.3, scale=14.0, var=0.08)
 M_PEA2 = clay('pea2', '#49a01c', rough=0.4, bump=0.3, scale=14.0, var=0.08)
 M_CUC = clay('cucumber', '#84ae34', rough=0.5, bump=0.35, scale=14.0, var=0.07)
-M_EGG = clay('egg', '#f6c326', rough=0.5, bump=0.35, scale=14.0, var=0.05)
-M_WHITE = clay('cube_white', '#f8f4ea', rough=0.5, bump=0.3, scale=14.0, var=0.03)
+M_EGG = clay('egg', '#f1bb1d', rough=0.5, bump=0.35, scale=14.0, var=0.05)
+M_WHITE = clay('cube_white', '#f3eddf', rough=0.5, bump=0.3, scale=14.0, var=0.03)
 M_DILL = clay('dill', '#2c8a24', rough=0.5, bump=0.2, var=0.08)
 M_GIRLHAIR = clay('girlhair', '#c9491f', rough=0.5, sss=0.05, bump=0.5, scale=12.0, var=0.08)
 M_GIRLHAIR2 = clay('girlhair2', '#d8663a', rough=0.5, sss=0.05, bump=0.5, scale=12.0, var=0.08)
@@ -422,16 +427,16 @@ M_GIRLHAT = clay('girlhat', '#c2122a', rough=0.42, sss=0.05, bump=0.3, scale=9.0
 M_YELLOW = clay('yellow_cloth', '#cf8f33', rough=0.5, sss=0.04, bump=0.45, scale=9.0, var=0.07)
 M_GIRL_IRIS = mat('girl_iris', '#0f4058', rough=0.35, spec=0.4)
 M_GIRL_PUP = mat('girl_pupil', '#070d14', rough=0.12, coat=0.7)
-M_FRAME = clay('frame_white', '#f5efe6', rough=0.5, bump=0.25, scale=5.0, var=0.04)
+M_FRAME = clay('frame_white', '#efe3d2', rough=0.5, bump=0.25, scale=5.0, var=0.04)
 M_GOLDTRIM = clay('gold_trim', '#d9a23a', rough=0.33, metal=0.85, bump=0.3, scale=22.0, var=0.08, sss=0.0)
 M_REDWOOD = wood('redwood', '#8c2f2b', '#5e1e20', rough=0.5, scale=1.6, axis='X', bump=0.2)
 M_REDBEAM = clay('red_beam', '#8f2d2c', rough=0.5, bump=0.25, scale=6.0, var=0.06)
-M_DARKMAROON = mat('dark_maroon', '#170103', rough=0.85, spec=0.03)
+M_DARKMAROON = mat('dark_maroon', '#3b0a07', rough=0.72, spec=0.04)
 M_TEAL = clay('teal', '#1b5a5b', rough=0.5, bump=0.3, scale=6.0, var=0.08)
 M_TEAL_D = mat('teal_dark', '#0e3b3e', rough=0.6)
-M_FLOOR = wood('floor_wood', '#160810', '#040106', rough=0.5, scale=2.6, axis='X', bump=0.15, coat=0.10)
-M_FLOOR_ROOM = wood('floor_room', '#a15c32', '#6d3a1d', rough=0.55, scale=3.0, axis='X', bump=0.15)
-M_BACKWALL = wood('backwall_wood', '#743a20', '#482112', rough=0.62, scale=2.0, axis='Z', bump=0.1)
+M_FLOOR = wood('floor_wood', '#2a0b18', '#08020a', rough=0.46, scale=2.6, axis='X', bump=0.15, coat=0.12, spec=0.35, tint='#c25a78')
+M_FLOOR_ROOM = wood('floor_room', '#7c4020', '#4c2410', rough=0.55, scale=3.0, axis='X', bump=0.15, spec=0.25)
+M_BACKWALL = wood('backwall_wood', '#5c3324', '#3a2018', rough=0.65, scale=2.0, axis='Z', bump=0.1, spec=0.2)
 M_BATTEN = clay('batten', '#5f2c18', rough=0.55, bump=0.15, var=0.06)
 M_PINE = clay('pine', '#1f6e3a', rough=0.6, bump=0.5, scale=10.0, var=0.10)
 M_PINE2 = clay('pine2', '#2c8748', rough=0.6, bump=0.5, scale=12.0, var=0.10)
@@ -463,6 +468,9 @@ def face_y(x, z, out=0.0):
     return min(_ey(HEAD_C, HEAD_R, x, z), _ey(JAW_C, JAW_R, x, z)) - out
 sph('head', HEAD_C, HEAD_R, M_SKIN)
 sph('jaw', JAW_C, JAW_R, M_SKIN)
+M_EAR = clay('ear', '#e18a84', rough=0.52, sss=0.06, bump=0.35, scale=9.0, var=0.04)
+sph('earL', (-1.005, 0.03, 2.29), (0.105, 0.150, 0.175), M_EAR, rot=(0, math.radians(10), 0))
+sph('earR', (1.025, 0.03, 2.27), (0.105, 0.150, 0.175), M_EAR, rot=(0, math.radians(-10), 0))
 
 # ---------------------------------------------------------------- eyes
 # (x, y, z, R): spheres embedded in the face, protruding forward
@@ -514,7 +522,7 @@ for i, bag in enumerate(([(160, 503), (180, 518), (205, 527), (232, 528), (255, 
     pts = []
     for (px, py) in bag:
         x, z = P(px, py, -0.70); pts.append((x, on_eye(x, z, 0.018), z))
-    tube('eyebag%d' % i, smooth_pts(pts, 24), 0.021, M_BAG, res=4)
+    tube('eyebag%d' % i, smooth_pts(pts, 24), 0.024, M_BAG, res=4)
 # crow's feet at the outer corners
 for i, sgn in enumerate((-1, 1)):
     ex = -0.80 if sgn < 0 else 0.955
@@ -558,9 +566,9 @@ tube('mouth', smooth_pts(mpts, 22), 0.023, M_MOUTH, res=4)
 # cheeks blush
 for nm, px, py, sx, sz in (('blushL', 152, 549, 0.165, 0.140), ('blushR', 424, 531, 0.165, 0.140)):
     x, z = P(px, py, -0.62)
-    y = face_y(x, z, out=-0.026)
+    y = face_y(x, z, out=0.004)
     nrm = Vector(((x - HEAD_C.x) / HEAD_R.x ** 2, (y - HEAD_C.y) / HEAD_R.y ** 2, (z - HEAD_C.z) / HEAD_R.z ** 2)).normalized()
-    sph(nm, (x, y, z), (sx, 0.050, sz), M_BLUSH, orient(nrm))
+    sph(nm, (x, y, z), (sx, 0.060, sz), M_BLUSH, orient(nrm))
 
 # ---------------------------------------------------------------- hair
 log('hair')
@@ -574,6 +582,7 @@ locks = [
     ([(-0.80, 3.23), (-0.62, 3.15), (-0.42, 3.19), (-0.22, 3.13), (-0.02, 3.18), (0.18, 3.12), (0.38, 3.16), (0.58, 3.10), (0.76, 3.14), (0.90, 3.20)], 0.082, 1),
     ([(-0.62, 3.33), (-0.40, 3.28), (-0.18, 3.31), (0.06, 3.26), (0.30, 3.29), (0.52, 3.24), (0.70, 3.28)], 0.075, 0),
     ([(0.26, 2.975), (0.42, 2.945), (0.58, 2.97), (0.72, 2.945), (0.86, 2.975)], 0.082, 1),
+    ([(0.66, 3.03), (0.78, 2.97), (0.875, 2.90), (0.92, 2.82)], 0.088, 0),
 ]
 for li, (pts, rad, ci) in enumerate(locks):
     p3 = [(x, hair_y(x, z), z) for (x, z) in pts]
@@ -643,12 +652,14 @@ def bowl_r(z):
         if z0 <= z <= z1 and r1 >= r0 and (z1 - z0) > 1e-6:
             return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
     return 0.82
-# white scalloped lace fringe hanging under the gold rim (overlapping petals, not separate beads)
-for k in range(40):
-    a = math.radians(-90 + 180 * k / 39.0)
-    rr = bowl_r(0.945) + 0.004
-    sph('lace%d' % k, (BX + rr * math.sin(a), BY - rr * math.cos(a), 0.942), (0.034, 0.034, 0.042), M_BOWLW,
-        rot=(0, 0.35 * math.sin(k * 2.3), 0))
+# white scalloped lace fringe hanging under the gold rim (continuous wavy ribbon)
+lace_pts = []
+for k in range(97):
+    a = math.radians(-96 + 192 * k / 96.0)
+    rr = bowl_r(0.950) + 0.006
+    zz = 0.952 + 0.020 * math.cos(a * 30.0)
+    lace_pts.append((BX + rr * math.sin(a), BY - rr * math.cos(a), zz))
+tube('lace_wave', lace_pts, 0.026, M_BOWLW, res=4)
 # white stars in a neat row around the bowl
 for i, (ang_deg, sr) in enumerate(((-64, 0.090), (-40, 0.078), (-17, 0.070), (5, 0.072), (28, 0.078), (52, 0.086), (74, 0.078))):
     a = math.radians(ang_deg)
@@ -957,7 +968,7 @@ area('fill', (3.8, -4.6, 2.8), (0.1, 0.0, 1.7), 320.0, 4.0, (1.0, 0.90, 0.88))
 area('rim', (0.8, 1.6, 6.4), (0.08, 0.0, 2.4), 360.0, 3.0, (1.0, 0.88, 0.76))
 area('front_low', (0.1, -5.5, 0.5), (0.1, -0.7, 0.9), 95.0, 3.0, (1.0, 0.90, 0.82))
 area('back_l', (-1.6, 1.1, 4.6), (-0.3, 0.0, 2.6), 140.0, 2.0, (1.0, 0.88, 0.80))
-point('room_light', (-1.5, 9.3, 4.3), 720.0, (1.0, 0.70, 0.42), 0.35)
+point('room_light', (-1.5, 9.3, 4.3), 640.0, (1.0, 0.70, 0.42), 0.35)
 point('room_light2', (-2.3, 8.8, 1.5), 160.0, (1.0, 0.68, 0.38), 0.3)
 point('room_light3', (0.4, 9.8, 2.8), 320.0, (1.0, 0.72, 0.45), 0.3)
 point('room_light4', (-0.6, 10.6, 4.6), 320.0, (1.0, 0.72, 0.46), 0.35)
