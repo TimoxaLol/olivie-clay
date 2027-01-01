@@ -595,7 +595,7 @@ def hat_y(x, z, out=0.0):
 sx, sz = P(327, 218)
 sy = hat_y(sx, sz)
 sn = Vector(((sx - HAT_C.x) / HAT_R.x ** 2, (sy - HAT_C.y) / HAT_R.y ** 2, (sz - HAT_C.z) / HAT_R.z ** 2)).normalized()
-st = add('hat_star', star_mesh(), (sx, sy, sz) + sn * 0.012, orient(sn), (0.10, 0.10, 0.30), M_GOLD)
+st = add('hat_star', star_mesh(), Vector((sx, sy, sz)) + sn * 0.012, orient(sn), (0.10, 0.10, 0.30), M_GOLD)
 st.rotation_euler.rotate_axis('Z', math.radians(8))
 # pom-pom at the right top
 for (ox, oy, oz, r) in ((0.66, 0.06, 3.86, 0.155), (0.55, 0.05, 3.90, 0.10), (0.75, 0.04, 3.92, 0.10), (0.70, 0.08, 3.78, 0.10)):
