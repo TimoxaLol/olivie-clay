@@ -393,7 +393,7 @@ bg.inputs['Color'].default_value = (0.010, 0.012, 0.026, 1.0); bg.inputs['Streng
 # ------------------------------------------------------------------ materials
 M_SKIN = clay('skin', '#db9e9e', rough=0.5, sss=0.05, bump=0.38, scale=9.0, var=0.035)
 M_SKIN2 = clay('skin_girl', '#e2a092', rough=0.5, sss=0.09, bump=0.38, scale=9.0, var=0.045)
-M_BLUSH = clay('blush', '#d8627a', rough=0.55, sss=0.05, bump=0.3, scale=9.0, var=0.04)
+M_BLUSH = clay('blush', '#de8894', rough=0.55, sss=0.05, bump=0.3, scale=9.0, var=0.04)
 M_NOSE = clay('nose', '#dc9c9e', rough=0.5, sss=0.08, bump=0.35, scale=9.0, var=0.04)
 M_EYE = mat('eyewhite', '#dedbe4', rough=0.06, coat=1.0, coat_r=0.015, spec=0.6)
 M_IRIS_D = mat('iris_dark', '#122c0c', rough=0.45, spec=0.35)
@@ -401,7 +401,7 @@ M_IRIS_B = mat('iris_bright', '#78ac2e', rough=0.45, spec=0.35)
 M_PUPIL = mat('pupil', '#070605', rough=0.4, spec=0.15)
 M_GLINT = mat('glint', '#ffffff', rough=0.3, emit='#ffffff', es=3.2)
 M_RIM = clay('eyelid_rim', '#3a1a22', rough=0.5, sss=0.03, bump=0.25, scale=10.0, var=0.06)
-M_VEIN = mat('vein', '#b83a4c', rough=0.45, spec=0.2)
+M_VEIN = mat('vein', '#ad4454', rough=0.45, spec=0.2)
 BAG_COL = '#c05a66' if REDNESS >= 1.2 else ('#dd9398' if REDNESS <= 0.5 else '#d5737e')
 BAG2_COL = '#c86070' if REDNESS >= 1.2 else '#d79698'
 M_BAGRED = clay('bag_red', BAG_COL, rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
@@ -483,7 +483,7 @@ def face_y(x, z, out=0.0):
     return min(_ey(HEAD_C, HEAD_R, x, z), _ey(JAW_C, JAW_R, x, z)) - out
 sph('head', HEAD_C, HEAD_R, M_SKIN)
 sph('jaw', JAW_C, JAW_R, M_SKIN)
-M_EAR = clay('ear', '#e6a29e', rough=0.52, sss=0.06, bump=0.35, scale=9.0, var=0.04)
+M_EAR = clay('ear', '#dda09f', rough=0.52, sss=0.06, bump=0.35, scale=9.0, var=0.04)
 sph('earL', (-0.945, 0.06, 2.28), (0.080, 0.110, 0.130), M_EAR, rot=(0, math.radians(10), 0))
 sph('earR', (0.965, 0.06, 2.26), (0.080, 0.110, 0.130), M_EAR, rot=(0, math.radians(-10), 0))
 
@@ -519,7 +519,7 @@ for i, (ex, ey, ez, R) in enumerate(EYES):
     rv = random.Random(70 + i)
     inner = 1.0 if ex < 0.0 else -1.0
     nvein = 2 + int(round(2.0 * REDNESS))
-    vr = 0.0050 + 0.0036 * min(REDNESS, 2.0)
+    vr = 0.0042 + 0.0030 * min(REDNESS, 2.0)
     for k in range(nvein):
         side = inner if k < nvein - 1 else -inner
         ang0 = (0.0 if side > 0 else math.pi) + side * rv.uniform(-0.75, 0.75) * (1 if side == inner else 0.45)
@@ -615,16 +615,16 @@ nx, nz = 0.081, 1.818
 sph('nose', (nx, face_y(nx, nz) - 0.088, nz), (0.152, 0.125, 0.140), M_NOSE)
 # mouth: thin almond-shaped lip (ref px 255..338, py 581..588) with a darker crease
 mx, mz = P(296, 584, -0.70)
-sph('mouth', (mx, face_y(mx, mz) - 0.014, mz), (0.255, 0.030, 0.021), M_MOUTH)
+sph('mouth', (mx, face_y(mx, mz) - 0.016, mz), (0.262, 0.032, 0.026), M_MOUTH)
 mc = [(259, 585), (275, 584), (296, 584), (317, 584), (333, 585)]
 tube('mouth_crease', smooth_pts([(P(px, py, -0.70)[0], face_y(P(px, py, -0.70)[0], P(px, py, -0.70)[1]) - 0.020, P(px, py, -0.70)[1]) for (px, py) in mc], 18), 0.006, M_MOUTHD, res=3)
 
 # cheeks blush (rosy clay discs, ref L ~ (146,553), R ~ (420,517))
-for nm, px, py, sx, sz in (('blushL', 156, 556, 0.155, 0.135), ('blushR', 408, 520, 0.155, 0.135)):
+for nm, px, py, sx, sz in (('blushL', 161, 551, 0.140, 0.118), ('blushR', 403, 523, 0.132, 0.112)):
     x, z = P(px, py, -0.62)
     y = face_y(x, z, out=0.0)
     nrm = Vector(((x - HEAD_C.x) / HEAD_R.x ** 2, (y - HEAD_C.y) / HEAD_R.y ** 2, (z - HEAD_C.z) / HEAD_R.z ** 2)).normalized()
-    sph(nm, (x, y + 0.006, z), (sx, sz, 0.028), M_BLUSH, orient(nrm))
+    sph(nm, (x, y + 0.004, z), (sx, sz, 0.022), M_BLUSH, orient(nrm))
 
 # ---------------------------------------------------------------- hair
 log('hair')

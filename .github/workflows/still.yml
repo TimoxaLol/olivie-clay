@@ -20,6 +20,10 @@ on:
         description: 'film exposure'
         required: true
         default: '0.84'
+      extra:
+        description: 'extra scene.py args, e.g. --redness 1.6 --roll 5'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -50,7 +54,8 @@ jobs:
           SIZE="${{ inputs.size || '864x1536' }}"
           SAMP="${{ inputs.samples || '96' }}"
           EXPO="${{ inputs.exposure || '0.62' }}"
-          /opt/blender/blender -b --python scene.py -- --out out/copy.png --size "$SIZE" --samples "$SAMP" --exposure "$EXPO" > out/render.log 2>&1 || true
+          EXTRA="${{ inputs.extra }}"
+          /opt/blender/blender -b --python scene.py -- --out out/copy.png --size "$SIZE" --samples "$SAMP" --exposure "$EXPO" $EXTRA > out/render.log 2>&1 || true
           grep -v "DeprecationWarning\|degenerated" out/render.log | tail -30
           test -s out/copy.png
           ls -la out
