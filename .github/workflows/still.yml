@@ -1,0 +1,64 @@
+name: clay-copy — cloud still render (Blender 4.2 Cycles, GitHub Actions)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scene.py'
+      - '.github/workflows/still.yml'
+  workflow_dispatch:
+    inputs:
+      size:
+        description: 'render size WxH'
+        required: true
+        default: '864x1536'
+      samples:
+        description: 'Cycles samples'
+        required: true
+        default: '64'
+      exposure:
+        description: 'film exposure'
+        required: true
+        default: '0.55'
+
+permissions:
+  contents: read
+
+env:
+  BL_KEY: blender-4.2.9-linux-x64-v2
+
+jobs:
+  still:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blender 4.2.9
+        id: bc
+        uses: actions/cache@v4
+        with:
+          path: /opt/blender
+          key: ${{ env.BL_KEY }}
+      - name: Install Blender 4.2.9 LTS
+        if: steps.bc.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz
+          mkdir -p /opt/blender && tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+      - name: Render still
+        run: |
+          mkdir -p out
+          SIZE="${{ inputs.size || '864x1536' }}"
+          SAMP="${{ inputs.samples || '64' }}"
+          EXPO="${{ inputs.exposure || '0.55' }}"
+          /opt/blender/blender -b --python scene.py -- --out out/copy.png --size "$SIZE" --samples "$SAMP" --exposure "$EXPO" > out/render.log 2>&1 || true
+          grep -v "DeprecationWarning\|degenerated" out/render.log | tail -30
+          test -s out/copy.png
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: still-${{ github.run_number }}
+          path: |
+            out/copy.png
+            out/render.log
+          retention-days: 14
