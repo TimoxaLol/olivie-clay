@@ -15,7 +15,7 @@ on:
       samples:
         description: 'Cycles samples'
         required: true
-        default: '44'
+        default: '64'
       exposure:
         description: 'film exposure'
         required: true
