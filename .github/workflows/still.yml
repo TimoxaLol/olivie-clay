@@ -19,7 +19,7 @@ on:
       exposure:
         description: 'film exposure'
         required: true
-        default: '0.72'
+        default: '0.95'
 
 permissions:
   contents: read
