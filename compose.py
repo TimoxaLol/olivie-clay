@@ -41,7 +41,7 @@ if not args.no_caption:
     total = xs[-1]
     cx = 276.0 * S
     cy_top = 741.0 * S            # top of capital letters in the reference (py 741)
-    arch = 9.0 * S                # edges drop by arch px (gentle arch, like in the video)
+    arch = 2.0 * S                # edges drop by arch px (gentle arch, like in the video)
     def pos(i):
         x = cx - total / 2 + xs[i]
         mid = (xs[i] + (xs[i] + f.getlength(TEXT[i])) / 2) / total * 2 - 1
@@ -76,7 +76,7 @@ if not args.no_caption:
     m_fill = render_mask(0)
     grad = Image.new('RGBA', (W, H))
     gd = ImageDraw.Draw(grad)
-    y0, y1 = int(cy_top), int(cy_top + cap_h + arch)
+    y0, y1 = int(cy_top), int(cy_top + cap_h * 1.45 + arch)
     for yy in range(max(0, y0 - 2), min(H, y1 + 1)):
         t = (yy - y0) / max(1, (y1 - y0))
         c = (int(255 - 6 * t), int(236 - 44 * t), int(96 - 66 * t), 255)
