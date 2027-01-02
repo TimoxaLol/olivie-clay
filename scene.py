@@ -596,7 +596,7 @@ for i, (ex, ey, ez, Rx, Ry, Rz) in enumerate(EYES):
     sph('eyeball%d' % i, ec, (Rx, Ry, Rz), sclera_mat('sclera%d' % i, -1.0 if ex < 0 else 1.0))
     Ps = ec + Vector((Rx * u.x, Ry * u.y, Rz * u.z))
     Ns = Vector((u.x / Rx, u.y / Ry, u.z / Rz)).normalized()
-    rs = IRIS_R[i] / 0.207
+    rs = IRIS_R[i]
     # concentric clay lenses: dark forest limbal ring, bright yellow-green iris, big black pupil
     for nm, rr, th, off, mm in (('irisd%d' % i, 1.000 * rs, 0.040, -0.006, M_IRIS_D),
                                 ('irisb%d' % i, 0.850 * rs, 0.046, 0.000, M_IRIS_B),
@@ -1061,7 +1061,7 @@ M_G_PUP = mat('kid_pupil', '#121a1f', rough=0.16, coat=0.6)
 M_G_NOSE = clay('kid_nose', '#de886c', rough=0.5, sss=0.07, bump=0.3, scale=10.0, var=0.04)
 M_G_MOUTH = clay('kid_mouth', '#7a2c1c', rough=0.5, bump=0.15, var=0.04)
 M_G_BLUSH = clay('kid_blush', '#e28e72', rough=0.55, sss=0.05, bump=0.25, scale=10.0, var=0.04)
-M_G_FUR = clay('kid_fur', '#f4e3cb', rough=0.55, sss=0.06, bump=0.45, scale=10.0, var=0.04)
+M_G_FUR = clay('kid_fur', '#eedbc2', rough=0.55, sss=0.06, bump=0.45, scale=10.0, var=0.04)
 # (centre px, eye radius, iris offset (world dx,dz) from eye centre, iris outer radius, glint offset + radius)
 g_eyes = [((514.0, 425.5), 0.275, (0.092, -0.006), 0.153, (0.086, 0.057), 0.046),
           ((567.0, 420.0), 0.260, (0.057, 0.000), 0.140, (0.023, 0.092), 0.040)]
