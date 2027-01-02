@@ -406,9 +406,9 @@ bg.inputs['Color'].default_value = (0.010, 0.012, 0.026, 1.0); bg.inputs['Streng
 
 # ------------------------------------------------------------------ materials
 M_SKIN = clay('skin', '#d7979a', rough=0.5, sss=0.07, bump=0.38, scale=9.0, var=0.035)
-M_SKIN2 = clay('skin_girl', '#e59a82', rough=0.5, sss=0.09, bump=0.38, scale=9.0, var=0.045)
+M_SKIN2 = clay('skin_girl', '#de8f78', rough=0.5, sss=0.09, bump=0.38, scale=9.0, var=0.045)
 M_BLUSH = clay('blush', '#de8894', rough=0.55, sss=0.05, bump=0.3, scale=9.0, var=0.04)
-M_NOSE = clay('nose', '#d4898d', rough=0.5, sss=0.08, bump=0.35, scale=9.0, var=0.04)
+M_NOSE = clay('nose', '#c97378', rough=0.5, sss=0.08, bump=0.35, scale=9.0, var=0.04)
 M_EYE = mat('eyewhite', '#e3dfe9', rough=0.06, coat=1.0, coat_r=0.015, spec=0.6)
 M_IRIS_D = mat('iris_dark', '#122c0c', rough=0.45, spec=0.35)
 M_IRIS_B = mat('iris_bright', '#86b93c', rough=0.45, spec=0.35)
@@ -422,15 +422,15 @@ M_BAGRED = clay('bag_red', BAG_COL, rough=0.55, sss=0.04, bump=0.2, scale=12.0, 
 M_BAG2 = clay('bag2', BAG2_COL, rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
 M_BAG = clay('eyebag', BAG_COL if REDNESS >= 1.2 else '#dca3a3', rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
 M_WRINK = clay('wrinkle', '#ad716e', rough=0.55, bump=0.1, var=0.05)
-M_BROW = clay('brow', '#6c3f26', rough=0.50, sss=0.02, bump=0.35, scale=10.0, var=0.05, spec=0.28)
-M_GIRLBROW = clay('girl_brow', '#a6482a', rough=0.5, sss=0.03, bump=0.25, scale=10.0, var=0.05)
+M_BROW = clay('brow', '#60331b', rough=0.50, sss=0.02, bump=0.35, scale=10.0, var=0.05, spec=0.28)
+M_GIRLBROW = clay('girl_brow', '#963f1f', rough=0.5, sss=0.03, bump=0.25, scale=10.0, var=0.05)
 M_MOUTH = clay('mouth', '#6f333d', rough=0.5, bump=0.2, var=0.05)
 M_MOUTHD = mat('mouth_dark', '#3e141c', rough=0.55, spec=0.2)
 M_REDDOT = mat('red_dot', '#b01830', rough=0.35, coat=0.5)
 M_WIRE = mat('wire', '#1c2636', rough=0.5, spec=0.2)
 M_HAIR = clay('hair_blonde', '#e2c58a', rough=0.5, sss=0.05, bump=0.35, scale=8.0, var=0.05)
 M_HAIR2 = clay('hair_blonde2', '#d8b878', rough=0.5, sss=0.05, bump=0.35, scale=8.0, var=0.05)
-M_HAT = clay('hat_pink', '#c63e5c', rough=0.5, sss=0.07, bump=0.4, scale=7.0, var=0.06)
+M_HAT = clay('hat_pink', '#b62b4b', rough=0.44, sss=0.035, bump=0.4, scale=7.0, var=0.06, spec=0.5)
 M_TRIM = clay('trim_white', '#f0e6dc', rough=0.55, sss=0.05, bump=0.5, scale=11.0, var=0.04)
 M_GOLD = mat('gold', '#e8b030', rough=0.22, metal=0.92, spec=0.6)
 M_LIME = clay('jacket_lime', '#94c946', rough=0.5, sss=0.04, bump=0.45, scale=8.0, var=0.06)
@@ -452,7 +452,7 @@ M_POD = clay('pod', '#3f9430', rough=0.45, bump=0.2, scale=10.0, var=0.08)
 M_GIRLHAIR = clay('girlhair', '#b83a22', rough=0.44, sss=0.012, bump=0.5, scale=12.0, var=0.08, spec=0.22)
 M_GIRLHAIR2 = clay('girlhair2', '#9c2a18', rough=0.44, sss=0.012, bump=0.5, scale=12.0, var=0.08, spec=0.22)
 M_GIRLHAIR3 = clay('girlhair3', '#cf5a42', rough=0.44, sss=0.012, bump=0.5, scale=12.0, var=0.08, spec=0.22)
-M_GIRLHAT = clay('girlhat', '#9c0a20', rough=0.42, sss=0.0, bump=0.3, scale=9.0, var=0.05, spec=0.32)
+M_GIRLHAT = clay('girlhat', '#b0102a', rough=0.30, sss=0.0, bump=0.3, scale=9.0, var=0.05, spec=0.55)
 M_YELLOW = clay('yellow_cloth', '#d0842a', rough=0.5, sss=0.02, bump=0.45, scale=9.0, var=0.07)
 M_GIRL_IRIS = mat('girl_iris', '#0f4058', rough=0.35, spec=0.4)
 M_GIRL_PUP = mat('girl_pupil', '#070d14', rough=0.12, coat=0.7)
@@ -781,8 +781,8 @@ nx, nz = 0.070, 1.842
 sph('nose', (nx, face_y(nx, nz) - 0.078, nz), (0.136, 0.112, 0.122), M_NOSE)
 # mouth: two soft mauve lips (ref px 255..338, py 573..592) with a darker crease between them
 mx, mz = P(296, 583, -0.70)
-sph('lipU', (mx, face_y(mx, mz + 0.024) - 0.016, mz + 0.024), (0.230, 0.040, 0.028), M_MOUTH)
-sph('lipD', (mx, face_y(mx, mz - 0.022) - 0.014, mz - 0.022), (0.212, 0.048, 0.035), M_MOUTH)
+sph('lipU', (mx, face_y(mx, mz + 0.024) - 0.016, mz + 0.024), (0.228, 0.037, 0.025), M_MOUTH)
+sph('lipD', (mx, face_y(mx, mz - 0.022) - 0.014, mz - 0.022), (0.206, 0.042, 0.030), M_MOUTH)
 mc = [(254, 579), (273, 582), (296, 583), (319, 582), (338, 579)]
 tube('mouth_crease', smooth_pts([(P(px, py, -0.70)[0], face_y(P(px, py, -0.70)[0], P(px, py, -0.70)[1]) - 0.032, P(px, py, -0.70)[1]) for (px, py) in mc], 18), 0.0085, M_MOUTHD, res=3)
 
@@ -824,28 +824,33 @@ def hat_y(x, z, out=0.0):
     q = 1.0 - ((x - HAT_C.x) / HAT_R.x) ** 2 - ((z - HAT_C.z) / HAT_R.z) ** 2
     q = max(q, 0.03)
     return HAT_C.y - HAT_R.y * math.sqrt(q) - out
-# gold star on the hat (px 327,218)
-sx, sz = P(327, 218)
-sy = hat_y(sx, sz)
-sn = Vector(((sx - HAT_C.x) / HAT_R.x ** 2, (sy - HAT_C.y) / HAT_R.y ** 2, (sz - HAT_C.z) / HAT_R.z ** 2)).normalized()
-st = add('hat_star', star_mesh(), Vector((sx, sy, sz)) + sn * 0.012, orient(sn), (0.125, 0.125, 0.28), M_GOLD)
+def hat_px(px, py, out=0.012):
+    """World point on the hat front surface that projects to pixel (px, py) of the 576x1024 ref."""
+    y = -0.6
+    for _ in range(10):
+        ss = 1422.0 / (8.25 + y)
+        x = (px - 288.0) / ss
+        z = 1.99 + (512.0 - py) / ss
+        y = hat_y(x, z, out)
+    return Vector((x, y, z))
+# metallic gold star sitting on the red dome above the fur brim (ref px 327, 216; 35 px across)
+sp_ = hat_px(327.0, 216.0, 0.0)
+sn = Vector(((sp_.x - HAT_C.x) / HAT_R.x ** 2, (sp_.y - HAT_C.y) / HAT_R.y ** 2, (sp_.z - HAT_C.z) / HAT_R.z ** 2)).normalized()
+st = add('hat_star', star_mesh(), sp_ + sn * 0.010, orient(sn), (0.109, 0.109, 0.24), M_GOLD)
 st.rotation_euler.rotate_axis('Z', math.radians(8))
 # pom-pom at the right top
-for (ox, oy, oz, r) in ((0.62, 0.06, 3.84, 0.14), (0.52, 0.05, 3.87, 0.09), (0.71, 0.04, 3.89, 0.09), (0.66, 0.08, 3.77, 0.09)):
+for (ox, oy, oz, r) in ((0.62, 0.06, 3.84, 0.14), (0.52, 0.05, 3.87, 0.09), (0.71, 0.04, 3.89, 0.09), (0.66, 0.08, 3.77, 0.11)):
     sph('pompom', (ox, oy, oz), r, M_TRIM)
-# white fluffy trim band (px path across the forehead)
-trim_px = [(150, 300), (172, 286), (200, 275), (232, 266), (264, 261), (296, 262), (328, 268), (360, 274),
-           (390, 282), (416, 292), (440, 304), (458, 318)]
-tp = []
-for (px, py) in trim_px:
-    x, z = P(px, py)
-    tp.append((x, hat_y(x, z, 0.012), z))
+# fat white fluffy trim band across the forehead (centerline measured on the ref: from px 150,288 to 460,320)
+trim_px = [(150, 288), (176, 276), (204, 266), (232, 262), (262, 262), (294, 265), (326, 271), (358, 277),
+           (388, 285), (416, 294), (440, 306), (460, 320)]
+tp = [tuple(hat_px(px, py, 0.010)) for (px, py) in trim_px]
 tp_d = smooth_pts(tp, 56)
-tube('trim_roll', tp_d, 0.112, M_TRIM, res=5)
-for k in range(0, 57, 2):
-    p = tp_d[k]
-    rr = 0.108 if (k // 2) % 2 == 0 else 0.090
-    sph('trim_bump%d' % k, (p[0], p[1] - 0.026, p[2] + 0.006 * math.sin(k * 1.3)), (rr * 0.85, rr, rr * 1.12), M_TRIM, rot=(0.1, 0.3 * math.sin(k), 0))
+tube('trim_roll', tp_d, 0.128, M_TRIM, res=5)
+for k in range(0, 57, 3):
+    q = tp_d[k]
+    rr = 0.132 if (k // 3) % 2 == 0 else 0.112
+    sph('trim_bump%d' % k, (q[0], q[1] - 0.022, q[2] + 0.006 * math.sin(k * 1.3)), (rr * 0.86, rr, rr * 1.10), M_TRIM, rot=(0.1, 0.3 * math.sin(k), 0))
 
 # ---------------------------------------------------------------- body
 log('body')
@@ -984,19 +989,19 @@ wbox('upper_wall', -4.7, 4.9, 7.348, 9.6, Y0 + 0.02, Y0 + 0.30, M_UPPERWALL)
 wbox('transom_dark', -4.5, 4.7, 5.90, 6.725, 7.10, 7.22, M_DARKMAROON)
 # posts
 wbox('postA', -2.72, -2.14, 0.0, 7.03, Y0, Y1, M_FRAME)
-wbox('postB', 1.44, 2.04, 0.0, 7.03, Y0 - 0.01, Y1, M_FRAME)
+wbox('postB', 1.44, 1.92, 0.0, 7.03, Y0 - 0.01, Y1, M_FRAME)
 wbox('postL', -4.6, -4.25, 0.0, 7.03, Y0, Y1, M_FRAME)
 wbox('postR', 4.45, 4.80, 0.0, 7.03, Y0, Y1, M_FRAME)
 # gold strips on the outer parts of the posts
 wbox('goldA', -2.645, -2.50, 0.0, 7.03, Y0 - 0.028, Y0 + 0.01, M_GOLDTRIM)
-wbox('goldB', 1.76, 1.90, 0.0, 7.03, Y0 - 0.028, Y0 + 0.01, M_GOLDTRIM)
+wbox('goldB', 1.59, 1.73, 0.0, 7.03, Y0 - 0.028, Y0 + 0.01, M_GOLDTRIM)
 # sills
 wbox('sillL', -4.25, -2.73, 1.35, 1.90, 6.82, 7.45, M_FRAME)
 M_SILL = clay('sill_white', '#f6ecdc', rough=0.45, sss=0.03, bump=0.20, scale=6.0, var=0.025, spec=0.42, emit='#f6e6d2', es=0.22)
-wbox('sillR', 2.04, 4.45, 1.46, 1.92, 6.80, 7.45, M_SILL)
+wbox('sillR', 1.92, 4.45, 1.46, 1.92, 6.80, 7.45, M_SILL)
 # teal wainscot below sills
 wbox('tealL', -4.25, -2.73, 0.0, 1.35, 7.02, 7.42, M_TEAL)
-wbox('tealR', 2.04, 4.45, 0.0, 1.46, 7.02, 7.42, M_TEAL)
+wbox('tealR', 1.92, 4.45, 0.0, 1.46, 7.02, 7.42, M_TEAL)
 for i in range(7):
     xx = 2.10 + i * 0.38
     if xx < 4.4:
@@ -1007,7 +1012,7 @@ for i in range(4):
 # wooden lining around the central opening (depth)
 wbox('inner_top', -2.14, 1.51, 5.70, 5.77, Y1, 7.95, M_BATTEN)
 wbox('inner_sideL', -2.20, -2.13, 0.0, 5.77, Y1, 7.95, M_BATTEN)
-wbox('inner_sideR', 1.50, 1.57, 0.0, 5.77, Y1, 7.95, M_BATTEN)
+wbox('inner_sideR', 1.91, 1.98, 0.0, 5.77, Y1, 7.95, M_BATTEN)
 
 # ---------------------------------------------------------------- interior: tree, gifts
 log('tree')
@@ -1061,16 +1066,16 @@ def gface_y(x, z, out=0.0):
 # warm cream-pink eye whites, dark slate-blue tall oval irises (slightly lighter steel rim),
 # iris turned just a hair to screen-right, ONE round glint upper-left on each iris (as in the reference)
 M_G_WHITE = mat('kid_eyewhite', '#efd6ca', rough=0.34, coat=0.12, coat_r=0.10, spec=0.28)
-M_G_RING = mat('kid_iris_rim', '#3d545d', rough=0.38, spec=0.4)
-M_G_IRIS = mat('kid_iris', '#32474f', rough=0.32, spec=0.42)
-M_G_PUP = mat('kid_pupil', '#162227', rough=0.16, coat=0.6)
-M_G_NOSE = clay('kid_nose', '#d4634a', rough=0.48, sss=0.07, bump=0.3, scale=10.0, var=0.04)
+M_G_RING = mat('kid_iris_rim', '#32464f', rough=0.38, spec=0.4)
+M_G_IRIS = mat('kid_iris', '#25363f', rough=0.32, spec=0.42)
+M_G_PUP = mat('kid_pupil', '#0d171c', rough=0.16, coat=0.6)
+M_G_NOSE = clay('kid_nose', '#c85940', rough=0.48, sss=0.07, bump=0.3, scale=10.0, var=0.04)
 M_G_MOUTH = clay('kid_mouth', '#6a2214', rough=0.5, bump=0.15, var=0.04)
 M_G_BLUSH = clay('kid_blush', '#e08c72', rough=0.55, sss=0.05, bump=0.25, scale=10.0, var=0.04)
-M_G_FUR = clay('kid_fur', '#f5e3c8', rough=0.50, sss=0.08, bump=0.45, scale=10.0, var=0.04, spec=0.3)
+M_G_FUR = clay('kid_fur', '#f8e6cb', rough=0.50, sss=0.08, bump=0.45, scale=10.0, var=0.04, spec=0.3, emit='#f8e2c2', es=0.22)
 # (eye centre world x,z, eye radius, iris offset (dx,dz), iris outer radius, glint offset from eye centre, glint radius)
-g_eyes = [((2.555, 2.942), 0.238, (0.045, -0.010), 0.142, (0.014, 0.052), 0.048),
-          ((3.118, 3.008), 0.232, (0.016, -0.005), 0.138, (-0.008, 0.084), 0.046)]
+g_eyes = [((2.555, 2.942), 0.242, (-0.002, -0.010), 0.121, (0.010, 0.050), 0.041),
+          ((3.118, 3.008), 0.236, (0.016, -0.005), 0.117, (-0.008, 0.080), 0.039)]
 for i, ((ex, ez), er, (idx, idz), ir, (odx, odz), gr_) in enumerate(g_eyes):
     ey = gface_y(ex, ez) + 0.075
     ec = Vector((ex, ey, ez))
@@ -1083,7 +1088,7 @@ for i, ((ex, ez), er, (idx, idz), ir, (odx, odz), gr_) in enumerate(g_eyes):
     for nm, rr, th, off, mm in (('g_id%d' % i, 1.00 * ir, 0.040, -0.004, M_G_RING),
                                 ('g_ic%d' % i, 0.88 * ir, 0.046, 0.002, M_G_IRIS),
                                 ('g_ip%d' % i, 0.52 * ir, 0.054, 0.006, M_G_PUP)):
-        sph(nm, Ps + Ns * off, (rr, rr * 1.26, th), mm, orient(Ns))
+        sph(nm, Ps + Ns * off, (rr, rr * 1.10, th), mm, orient(Ns))
     wg = gdir(odx, odz)
     sph('g_glint%d' % i, ec + Vector((wg.x * er, wg.y * er * 0.96, wg.z * er)) + wg * 0.036, (gr_, gr_, 0.014), M_GLINT, orient(wg))
 # thin reddish-brown brow arcs right under the fringe
@@ -1093,9 +1098,9 @@ for i, bpx in enumerate((
     pts = []
     for (px, py) in bpx:
         x, z = Pk(px, py, 7.62)
-        pts.append((x, gface_y(x, z, out=0.026), z))
+        pts.append((x, gface_y(x, z, out=0.050), z))
     sm = smooth_pts(pts, 14)
-    ctrl = [(p[0], p[1], p[2], 0.021 + 0.009 * math.sin(math.pi * k / 14.0) ** 0.5) for k, p in enumerate(sm)]
+    ctrl = [(p[0], p[1], p[2], 0.023 + 0.009 * math.sin(math.pi * k / 14.0) ** 0.5) for k, p in enumerate(sm)]
     vary_tube('g_brow%d' % i, ctrl, M_GIRLBROW, res=4)
 # coral round nose, simple happy smile arc, soft flat cheek blushes
 nx_, nz_ = Pk(545.0, 441.0, 7.53)
@@ -1105,7 +1110,7 @@ sp_ = []
 for (px, py) in smp:
     x, z = Pk(px, py, 7.50)
     sp_.append((x, gface_y(x, z) - 0.010, z))
-tube('g_smile', smooth_pts(sp_, 18), 0.016, M_G_MOUTH, res=4)
+tube('g_smile', smooth_pts(sp_, 18), 0.0195, M_G_MOUTH, res=4)
 for nm, (bpx, bpy_) in (('g_blushL', (497.0, 446.0)), ('g_blushR', (582.0, 443.0))):
     x, z = Pk(bpx, bpy_, 7.58)
     y = gface_y(x, z, out=-0.004)
@@ -1116,9 +1121,10 @@ for nm, (bpx, bpy_) in (('g_blushL', (497.0, 446.0)), ('g_blushR', (582.0, 443.0
 curl_cols = (M_GIRLHAIR, M_GIRLHAIR2, M_GIRLHAIR3)
 hcx, hcz = Pk(530.0, 372.0, 8.22)
 sph('g_hair_cap', (hcx, 8.22, hcz), (0.62, 0.36, 0.30), M_GIRLHAIR2)
-g_curls = ((500.0, 389.0, 7.94, 0.170), (528.0, 390.0, 7.95, 0.172), (556.0, 389.0, 7.94, 0.170), (584.0, 390.0, 7.95, 0.170),
-           (491.0, 367.0, 8.00, 0.165), (519.0, 366.0, 8.01, 0.166), (547.0, 367.0, 8.00, 0.165), (575.0, 367.0, 8.01, 0.165),
-           (486.0, 406.0, 7.90, 0.085), (484.0, 419.0, 7.93, 0.062), (579.0, 404.0, 7.93, 0.095), (581.0, 419.0, 7.95, 0.080))
+g_curls = ((500.0, 387.0, 7.94, 0.158), (528.0, 388.0, 7.95, 0.160), (556.0, 387.0, 7.94, 0.158), (584.0, 388.0, 7.95, 0.160),
+           (489.0, 364.0, 8.00, 0.152), (519.0, 363.0, 8.01, 0.154), (547.0, 364.0, 8.00, 0.152), (575.0, 363.0, 8.01, 0.152),
+           (477.0, 380.0, 7.97, 0.112), (475.0, 395.0, 7.95, 0.094),
+           (486.0, 406.0, 7.90, 0.080), (484.0, 418.0, 7.93, 0.058), (579.0, 404.0, 7.93, 0.090), (581.0, 418.0, 7.95, 0.075))
 for k, (px_, py_, yc, rr) in enumerate(g_curls):
     bx, bz = Pk(px_, py_, yc)
     by = yc + 0.022 * math.cos(k * 2.3)
@@ -1150,20 +1156,22 @@ for nm, (cx, cy, cz, rx_, ry_, rz_) in enumerate((
 BGX, BGY, BGZ = 2.83, 8.14, 1.90
 sph('g_body', (BGX, BGY, BGZ), (0.64, 0.46, 0.50), M_YELLOW)
 # raised arm: shoulder -> elbow past the window depth -> pink mitten resting in front of the left jamb (ref px 455..472, py 490..530)
-sh_p = (2.40, 7.94, 2.10); el_p = (2.02, 7.46, 2.16); wr_p = (1.88, 7.04, 2.09); ha_p = (1.848, 6.90, 2.075)
-sph('g_shoulderL', (2.40, 7.95, 2.09), 0.135, M_YELLOW)
-tube('g_uparm', smooth_pts([sh_p, (2.22, 7.68, 2.14), el_p], 10), 0.118, M_YELLOW, res=5)
-tube('g_forearm', smooth_pts([el_p, (1.94, 7.24, 2.13), wr_p], 10), 0.106, M_YELLOW, res=5)
-sph('g_elbow', el_p, 0.112, M_YELLOW)
-sph('g_handL', ha_p, (0.105, 0.098, 0.118), M_SKIN2)
-sph('g_thumbL', (1.935, 6.88, 2.13), (0.050, 0.046, 0.058), M_SKIN2)
+# raised arm: the sleeve rises behind the right jamb and the pink mitten rests in FRONT of the jamb
+# (ref mitten px 450..468, py 472..502 -> on the post face, depth y~6.72)
+sph('g_shoulderL', (2.40, 7.95, 2.02), 0.135, M_YELLOW)
+tube('g_uparm', smooth_pts([(2.40, 7.95, 2.02), (2.16, 7.52, 2.10), (2.02, 7.16, 2.15)], 10), 0.105, M_YELLOW, res=5)
+sph('g_elbow', (2.02, 7.16, 2.15), 0.105, M_YELLOW)
+sph('g_cuff', (1.95, 7.02, 2.19), 0.085, M_YELLOW)
+ha_p = (1.775, 6.72, 2.255)
+sph('g_handL', ha_p, (0.090, 0.082, 0.102), M_SKIN2)
+sph('g_thumbL', (1.826, 6.695, 2.190), (0.042, 0.040, 0.052), M_SKIN2)
 # her left arm (screen-right, mostly cut by the frame): hanging down along the body
 tube('g_uparmR', smooth_pts([(3.30, 7.96, 2.02), (3.42, 7.90, 1.88), (3.45, 7.87, 1.76)], 8), 0.096, M_YELLOW, res=5)
 sph('g_handR', (3.46, 7.85, 1.67), 0.095, M_SKIN2)
 # gold star on the chest (ref px 543, 491)
 stx, stz = Pk(543.0, 491.0, 8.0)
 sty = BGY - 0.46 * math.sqrt(max(1.0 - ((stx - BGX) / 0.64) ** 2 - ((stz - BGZ) / 0.50) ** 2, 0.05))
-M_CHESTSTAR = mat('chest_star', '#f6b530', rough=0.26, metal=0.65, emit='#d08c12', es=0.9)
+M_CHESTSTAR = mat('chest_star', '#c27c26', rough=0.30, metal=0.78, emit='#6a3d0a', es=0.35)
 add('g_chest_star', star_mesh(), (stx, sty - 0.018, stz), (math.pi / 2, 0, 0.15), (0.105, 0.105, 0.20), M_CHESTSTAR)
 # glowing star + little tree behind the kid (ref star px 526, 271 ; tree px 500..528, py 290..335)
 add('g_minitree', cone_mesh(0.0, 24), (2.80, 8.95, 4.05), (0, 0, 0), (0.28, 0.28, 0.68), M_TREE2)
