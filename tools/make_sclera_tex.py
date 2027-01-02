@@ -46,15 +46,16 @@ def fbm_lonlat(seed, k_max=5, n=10):
 
 # ----------------------------------------------------------------- blush fields
 # 1) rose creeping in from the limbus all around (stronger low & at the corners)
-per = smooth(ANG, 46.0, 82.0)
+per = smooth(ANG, 42.0, 78.0)
 # 2) the two eye corners: |lon| 55..95 deg, lat around the horizontal axis (-42..+22)
-corn = smooth(np.abs(LON), 50.0, 88.0) * (1.0 - smooth(np.abs(LAT + 10.0), 30.0, 58.0))
+corn = smooth(np.abs(LON), 44.0, 84.0) * (1.0 - smooth(np.abs(LAT + 10.0), 30.0, 58.0))
 # 3) a soft rose pool in the lower sclera (where the lower lid meets the eye)
-low = (1.0 - smooth(ANG, 44.0, 78.0)) * smooth(-LAT, 14.0, 42.0) * (1.0 - smooth(np.abs(LON), 34.0, 68.0))
+low = (1.0 - smooth(ANG, 40.0, 74.0)) * smooth(-LAT, 12.0, 40.0) * (1.0 - smooth(np.abs(LON), 36.0, 70.0))
 blot = 0.5 + 0.5 * fbm_lonlat(11, 4, 9)
 pink = 0.50 * per + 0.85 * corn * (0.55 + 0.45 * blot) + 0.46 * low
-pink *= smooth(ANG, 26.0, 40.0)          # keep the area right around the iris clean
+pink *= smooth(ANG, 27.0, 39.0)          # keep the area right around the iris clean
 pink *= np.clip(0.88 + 0.20 * fbm_lonlat(12, 9, 12), 0.65, 1.08)
+pink *= (1.0 - 0.55 * smooth(LAT, 14.0, 52.0))   # the top of the eye (under the lid) stays pale lilac, not red
 pink = np.clip(pink, 0.0, 1.0)
 
 # ----------------------------------------------------------------- capillary painting
@@ -79,7 +80,7 @@ def grow(lon_d, lat_d, heading, width, steps, depth=0):
     drift = 0.0
     for s in range(steps):
         ang_now = math.degrees(math.acos(max(-1.0, min(1.0, math.cos(math.radians(b)) * math.cos(math.radians(c))))))
-        if ang_now < 36.0 or abs(b) > 62.0:
+        if ang_now < 31.0 or abs(b) > 62.0:
             break
         drift = 0.88 * drift + rng.gauss(0.0, 6.0)
         h = heading + drift
@@ -127,33 +128,25 @@ def gblur(a, sigma):
 
 Vsharp = gblur(V, 0.55)
 Vhalo = gblur(V, 2.6)
-iris_guard = smooth(ANG, 30.0, 41.0)
+iris_guard = smooth(ANG, 29.0, 40.0)
 Vein = np.clip((Vsharp * 1.65 + Vhalo * 0.42) * iris_guard, 0.0, 1.4)
 VeinN = np.clip(Vein, 0.0, 1.0)
 halo_soft = np.clip(Vhalo * 0.48 * iris_guard, 0.0, 1.0)
 
-# ----------------------------------------------------------------- compose RGBA
-C0 = np.array([0.870, 0.835, 0.890])    # clean clay white, a hair cool/lilac
-C1 = np.array([0.810, 0.575, 0.630])    # rose blush
-C2 = np.array([0.720, 0.250, 0.310])    # capillary pink-red
-pink_amt = np.clip(pink * 0.85 + halo_soft * 0.85, 0.0, 1.0)
+# ----------------------------------------------------------------- compose final opaque RGB
+C0 = np.array([0.865, 0.830, 0.890])    # clean clay white, a hair cool/lilac
+C1 = np.array([0.805, 0.615, 0.670])    # rose blush
+C2 = np.array([0.700, 0.230, 0.300])    # capillary pink-red
+pink_amt = np.clip(pink * 0.82 + halo_soft * 0.85, 0.0, 1.0)
 rgb = C0[None, None, :] + (C1 - C0)[None, None, :] * pink_amt[..., None]
 rgb = rgb + (C2[None, None, :] - rgb) * VeinN[..., None]
-alpha = np.clip(pink_amt * 0.80 + VeinN * 1.00 + halo_soft * 0.25, 0.0, 1.0)
-
-out = np.zeros((H, W, 4), dtype=np.float64)
-out[..., :3] = np.clip(rgb, 0.0, 1.0)
-out[..., 3] = alpha
-img = Image.fromarray((out * 255.0 + 0.5).astype(np.uint8), 'RGBA')
+rgb = np.clip(rgb, 0.0, 1.0)
+img = Image.fromarray((rgb * 255.0 + 0.5).astype(np.uint8), 'RGB')
 dst = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tex', 'sclera.png')
 os.makedirs(os.path.dirname(dst), exist_ok=True)
 img.save(dst)
-
-# preview: top = composited over the clean white (as seen in Blender), bottom = raw RGB + alpha
-prev = Image.new('RGB', (W, H * 2 + 8), (90, 80, 84))
-white = Image.new('RGBA', (W, H), (236, 234, 240, 255))
-comp = Image.alpha_composite(white, img).convert('RGB')
-prev.paste(comp, (0, 0))
-prev.paste(img.convert('RGB'), (0, H + 8))
-prev.save('/tmp/sclera_preview.png')
-print('saved', os.path.normpath(dst), 'alpha max %.2f mean %.3f' % (alpha.max(), alpha.mean()))
+img.save('/tmp/sclera_comp.png')
+# mask preview (where redness sits)
+mask = np.clip(pink_amt + VeinN, 0.0, 1.0) * 255.0
+Image.fromarray(mask.astype(np.uint8), 'L').save('/tmp/sclera_mask.png')
+print('saved', os.path.normpath(dst), 'rgb only', img.size, 'pink mean %.3f vein max %.2f' % (pink_amt.mean(), VeinN.max()))
