@@ -422,7 +422,7 @@ M_BAGRED = clay('bag_red', BAG_COL, rough=0.55, sss=0.04, bump=0.2, scale=12.0, 
 M_BAG2 = clay('bag2', BAG2_COL, rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
 M_BAG = clay('eyebag', BAG_COL if REDNESS >= 1.2 else '#dca3a3', rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
 M_WRINK = clay('wrinkle', '#c38884', rough=0.55, bump=0.1, var=0.05)
-M_BROW = clay('brow', '#7e4628', rough=0.46, sss=0.03, bump=0.35, scale=10.0, var=0.06, spec=0.42)
+M_BROW = clay('brow', '#66351c', rough=0.50, sss=0.02, bump=0.35, scale=10.0, var=0.05, spec=0.28)
 M_GIRLBROW = clay('girl_brow', '#9a4a2c', rough=0.5, sss=0.03, bump=0.25, scale=10.0, var=0.05)
 M_MOUTH = clay('mouth', '#6a2430', rough=0.5, bump=0.2, var=0.05)
 M_MOUTHD = mat('mouth_dark', '#42141e', rough=0.55, spec=0.2)
@@ -449,10 +449,10 @@ M_EGG = clay('egg', '#f1bb1d', rough=0.5, bump=0.35, scale=14.0, var=0.05)
 M_WHITE = clay('cube_white', '#ece2cc', rough=0.5, bump=0.3, scale=14.0, var=0.03)
 M_DILL = clay('dill', '#2c8a24', rough=0.5, bump=0.2, var=0.08)
 M_POD = clay('pod', '#3f9430', rough=0.45, bump=0.2, scale=10.0, var=0.08)
-M_GIRLHAIR = clay('girlhair', '#c8392f', rough=0.44, sss=0.04, bump=0.5, scale=12.0, var=0.08)
-M_GIRLHAIR2 = clay('girlhair2', '#b62c2d', rough=0.44, sss=0.04, bump=0.5, scale=12.0, var=0.08)
-M_GIRLHAIR3 = clay('girlhair3', '#d8523f', rough=0.44, sss=0.04, bump=0.5, scale=12.0, var=0.08)
-M_GIRLHAT = clay('girlhat', '#d21f36', rough=0.40, sss=0.05, bump=0.3, scale=9.0, var=0.06)
+M_GIRLHAIR = clay('girlhair', '#b02b26', rough=0.44, sss=0.03, bump=0.5, scale=12.0, var=0.08)
+M_GIRLHAIR2 = clay('girlhair2', '#9c2226', rough=0.44, sss=0.03, bump=0.5, scale=12.0, var=0.08)
+M_GIRLHAIR3 = clay('girlhair3', '#c63a30', rough=0.44, sss=0.03, bump=0.5, scale=12.0, var=0.08)
+M_GIRLHAT = clay('girlhat', '#b0122a', rough=0.38, sss=0.03, bump=0.3, scale=9.0, var=0.05)
 M_YELLOW = clay('yellow_cloth', '#cf8f33', rough=0.5, sss=0.04, bump=0.45, scale=9.0, var=0.07)
 M_GIRL_IRIS = mat('girl_iris', '#0f4058', rough=0.35, spec=0.4)
 M_GIRL_PUP = mat('girl_pupil', '#070d14', rough=0.12, coat=0.7)
@@ -569,8 +569,8 @@ def sclera_mat(name, wloc, sgn):
     lines = ramp.outputs['Color']
     n2 = fnoise(2.4, 3.0, 0.55, 0.35)
     wash = smooth(n2, 0.36, 0.70)
-    washv = mth('MULTIPLY', mth('MULTIPLY', reg, mth('ADD', 0.30, mth('MULTIPLY', wash, 0.55), clamp=True), clamp=True), 0.50 + 0.34 * Rr, clamp=True)
-    vein = mth('MULTIPLY', mth('MULTIPLY', reg, lines, clamp=True), 0.34 + 0.45 * Rr, clamp=True)
+    washv = mth('MULTIPLY', mth('MULTIPLY', reg, mth('ADD', 0.30, mth('MULTIPLY', wash, 0.55), clamp=True), clamp=True), 0.58 + 0.34 * Rr, clamp=True)
+    vein = mth('MULTIPLY', mth('MULTIPLY', reg, lines, clamp=True), 0.44 + 0.48 * Rr, clamp=True)
     tot = mth('ADD', washv, vein, clamp=True)
     cr2 = nt.nodes.new('ShaderNodeValToRGB'); c2 = cr2.color_ramp
     c2.elements[0].position = 0.0; c2.elements[0].color = hx('#e2e0e9')
@@ -630,7 +630,7 @@ for bi, (bpx, br) in enumerate(brow_ctrl):
 
 # ---------------------------------------------------------------- eyelid rims: smooth dark-plum 3D bands seated ON the eyeballs
 log('rims')
-M_LID = clay('eyelid_rim3d', '#22121a', rough=0.38, sss=0.01, bump=0.20, scale=10.0, var=0.05, spec=0.55)
+M_LID = clay('eyelid_rim3d', '#190c12', rough=0.50, sss=0.01, bump=0.20, scale=10.0, var=0.04, spec=0.22)
 def blob_curve(name, ctrl, mm, n=72):
     """ctrl = [(x, y, z, r), ...]: smooth clay sausage built from overlapping spheres (for soft rolls)."""
     sm = smooth_pts([c[:3] for c in ctrl], n)
