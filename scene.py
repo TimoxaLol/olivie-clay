@@ -1094,8 +1094,8 @@ nx_, nz_ = gx(547.0), gz(440.0)
 sph('g_nose', (nx_, gface_y(nx_, nz_) - 0.048, nz_), (0.094, 0.082, 0.082), M_G_NOSE)
 smp = [(532.0, 450.0), (538.0, 454.0), (545.5, 456.0), (553.0, 454.0), (560.0, 448.5)]
 tube('g_smile', smooth_pts([(gx(px), gface_y(gx(px), gz(py)) - 0.009, gz(py)) for (px, py) in smp], 18), 0.0165, M_G_MOUTH, res=4)
-for nm, (bpx, bpy) in (('g_blushL', (498.0, 455.0)), ('g_blushR', (566.0, 451.0))):
-    x = gx(bpx); z = gz(bpy); y = gface_y(x, z, out=-0.006)
+for nm, (bpx, bpy_) in (('g_blushL', (498.0, 455.0)), ('g_blushR', (566.0, 451.0))):
+    x = gx(bpx); z = gz(bpy_); y = gface_y(x, z, out=-0.006)
     nrm = Vector(((x - GX) / GR.x ** 2, (y - GY) / GR.y ** 2, (z - GZ) / GR.z ** 2)).normalized()
     sph(nm, (x, y, z), (0.088, 0.074, 0.010), M_G_BLUSH, orient(nrm))
 
