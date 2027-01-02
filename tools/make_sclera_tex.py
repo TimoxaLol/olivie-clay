@@ -46,14 +46,14 @@ def fbm_lonlat(seed, k_max=5, n=10):
 
 # ----------------------------------------------------------------- blush fields
 # 1) rose creeping in from the limbus all around (stronger low & at the corners)
-per = smooth(ANG, 42.0, 78.0)
+per = smooth(ANG, 34.0, 70.0)
 # 2) the two eye corners: |lon| 55..95 deg, lat around the horizontal axis (-42..+22)
-corn = smooth(np.abs(LON), 44.0, 84.0) * (1.0 - smooth(np.abs(LAT + 10.0), 30.0, 58.0))
+corn = smooth(np.abs(LON), 36.0, 82.0) * (1.0 - smooth(np.abs(LAT + 10.0), 28.0, 56.0))
 # 3) a soft rose pool in the lower sclera (where the lower lid meets the eye)
-low = (1.0 - smooth(ANG, 40.0, 74.0)) * smooth(-LAT, 12.0, 40.0) * (1.0 - smooth(np.abs(LON), 36.0, 70.0))
+low = (1.0 - smooth(ANG, 34.0, 70.0)) * smooth(-LAT, 10.0, 36.0) * (1.0 - smooth(np.abs(LON), 36.0, 72.0))
 blot = 0.5 + 0.5 * fbm_lonlat(11, 4, 9)
 pink = 0.50 * per + 0.85 * corn * (0.55 + 0.45 * blot) + 0.46 * low
-pink *= smooth(ANG, 27.0, 39.0)          # keep the area right around the iris clean
+pink *= smooth(ANG, 32.0, 36.0)          # keep the area right around the iris clean
 pink *= np.clip(0.88 + 0.20 * fbm_lonlat(12, 9, 12), 0.65, 1.08)
 pink *= (1.0 - 0.55 * smooth(LAT, 14.0, 52.0))   # the top of the eye (under the lid) stays pale lilac, not red
 pink = np.clip(pink, 0.0, 1.0)
@@ -80,7 +80,7 @@ def grow(lon_d, lat_d, heading, width, steps, depth=0):
     drift = 0.0
     for s in range(steps):
         ang_now = math.degrees(math.acos(max(-1.0, min(1.0, math.cos(math.radians(b)) * math.cos(math.radians(c))))))
-        if ang_now < 31.0 or abs(b) > 62.0:
+        if ang_now < 34.0 or abs(b) > 62.0:
             break
         drift = 0.88 * drift + rng.gauss(0.0, 6.0)
         h = heading + drift
@@ -101,20 +101,20 @@ def grow(lon_d, lat_d, heading, width, steps, depth=0):
 for side in (-1, 1):
     # trunks rooted at the canthus, fanning toward the front along the horizontal midline
     for i in range(5):
-        l0 = side * rng.uniform(78.0, 96.0)
+        l0 = side * rng.uniform(62.0, 88.0)
         b0 = rng.uniform(-26.0, 10.0)
         base = math.degrees(math.atan2(rng.uniform(-0.35, 0.20), -side))
         grow(l0, b0, base + rng.uniform(-24.0, 24.0), rng.uniform(0.85, 1.25), rng.randint(52, 96), 0)
     # hair-thin capillaries right in the corner
     for i in range(9):
-        l0 = side * rng.uniform(80.0, 99.0)
+        l0 = side * rng.uniform(66.0, 92.0)
         b0 = rng.uniform(-34.0, 16.0)
         base = math.degrees(math.atan2(rng.uniform(-0.55, 0.35), -side))
         grow(l0, b0, base + rng.uniform(-40.0, 40.0), rng.uniform(0.45, 0.72), rng.randint(20, 48), 1)
     # 2-3 lazily wandering ones in the lower sclera under the iris
     for i in range(3):
-        l0 = side * rng.uniform(40.0, 62.0)
-        b0 = rng.uniform(-52.0, -38.0)
+        l0 = side * rng.uniform(34.0, 58.0)
+        b0 = rng.uniform(-50.0, -36.0)
         grow(l0, b0, rng.uniform(-150.0, -30.0), rng.uniform(0.40, 0.62), rng.randint(16, 34), 1)
 
 
@@ -128,15 +128,15 @@ def gblur(a, sigma):
 
 Vsharp = gblur(V, 0.55)
 Vhalo = gblur(V, 2.6)
-iris_guard = smooth(ANG, 29.0, 40.0)
-Vein = np.clip((Vsharp * 1.65 + Vhalo * 0.42) * iris_guard, 0.0, 1.4)
+iris_guard = smooth(ANG, 32.0, 36.5)
+Vein = np.clip((Vsharp * 1.90 + Vhalo * 0.48) * iris_guard, 0.0, 1.5)
 VeinN = np.clip(Vein, 0.0, 1.0)
 halo_soft = np.clip(Vhalo * 0.48 * iris_guard, 0.0, 1.0)
 
 # ----------------------------------------------------------------- compose final opaque RGB
 C0 = np.array([0.865, 0.830, 0.890])    # clean clay white, a hair cool/lilac
 C1 = np.array([0.805, 0.615, 0.670])    # rose blush
-C2 = np.array([0.700, 0.230, 0.300])    # capillary pink-red
+C2 = np.array([0.700, 0.200, 0.270])    # capillary pink-red
 pink_amt = np.clip(pink * 0.82 + halo_soft * 0.85, 0.0, 1.0)
 rgb = C0[None, None, :] + (C1 - C0)[None, None, :] * pink_amt[..., None]
 rgb = rgb + (C2[None, None, :] - rgb) * VeinN[..., None]

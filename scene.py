@@ -451,8 +451,8 @@ M_DILL = clay('dill', '#2c8a24', rough=0.5, bump=0.2, var=0.08)
 M_POD = clay('pod', '#3f9430', rough=0.45, bump=0.2, scale=10.0, var=0.08)
 M_GIRLHAIR = clay('girlhair', '#b83a22', rough=0.44, sss=0.012, bump=0.5, scale=12.0, var=0.08, spec=0.22)
 M_GIRLHAIR2 = clay('girlhair2', '#9c2a18', rough=0.44, sss=0.012, bump=0.5, scale=12.0, var=0.08, spec=0.22)
-M_GIRLHAIR3 = clay('girlhair3', '#d6694f', rough=0.44, sss=0.012, bump=0.5, scale=12.0, var=0.08, spec=0.22)
-M_GIRLHAT = clay('girlhat', '#b00f28', rough=0.33, sss=0.03, bump=0.3, scale=9.0, var=0.05)
+M_GIRLHAIR3 = clay('girlhair3', '#cf5a42', rough=0.44, sss=0.012, bump=0.5, scale=12.0, var=0.08, spec=0.22)
+M_GIRLHAT = clay('girlhat', '#9c0a20', rough=0.42, sss=0.0, bump=0.3, scale=9.0, var=0.05, spec=0.32)
 M_YELLOW = clay('yellow_cloth', '#d0842a', rough=0.5, sss=0.02, bump=0.45, scale=9.0, var=0.07)
 M_GIRL_IRIS = mat('girl_iris', '#0f4058', rough=0.35, spec=0.4)
 M_GIRL_PUP = mat('girl_pupil', '#070d14', rough=0.12, coat=0.7)
@@ -525,6 +525,7 @@ if os.path.exists(_sc_path):
     SCLERA_IMG = bpy.data.images.load(_sc_path)
     try: SCLERA_IMG.colorspace_settings.name = 'sRGB'
     except Exception: pass
+log('sclera image: %s exists=%s loaded=%s' % (_sc_path, os.path.exists(_sc_path), SCLERA_IMG is not None))
 
 def sclera_mat(name, sgn):
     """Wet glossy eyeball painted with the baked blood-vessel TEXTURE (tex/sclera.png):
@@ -540,13 +541,13 @@ def sclera_mat(name, sgn):
         b.inputs['Specular IOR Level'].default_value = 0.55
     except Exception: pass
     Rr = min(REDNESS, 2.2)
-    if SCLERA_IMG is None or not SCLERA_IMG.has_data:
+    if SCLERA_IMG is None:
         b.inputs['Base Color'].default_value = hx('#e6e4ec')
         _MATS[name] = m
         return m
     if not _SCLERA_LOGGED:
         _SCLERA_LOGGED.append(1)
-        print('[sclera] tex', _sc_path, 'exists', os.path.exists(_sc_path), 'size', tuple(SCLERA_IMG.size), 'channels', SCLERA_IMG.channels, 'has_data', SCLERA_IMG.has_data)
+        log('sclera_mat %s: image size %s channels %s has_data %s alpha_mode %s' % (name, tuple(SCLERA_IMG.size), SCLERA_IMG.channels, SCLERA_IMG.has_data, SCLERA_IMG.alpha_mode))
     obj = nt.nodes.new('ShaderNodeTexCoord').outputs['Object']
     sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(obj, sep.inputs[0])
     def mth(op, a, b_=None, clamp=False):
@@ -628,7 +629,7 @@ for bi, (bpx, br) in enumerate(brow_ctrl):
 
 # ---------------------------------------------------------------- eyelid rims: THIN plum eyeliner hugging the eyeballs + pointed V on the bridge
 log('rims')
-M_LID = clay('eyelid_rim3d', '#3c1a29', rough=0.45, sss=0.015, bump=0.16, scale=10.0, var=0.04, spec=0.38)
+M_LID = clay('eyelid_rim3d', '#331624', rough=0.45, sss=0.015, bump=0.16, scale=10.0, var=0.04, spec=0.38)
 M_LIDFOLD = clay('eyelid_fold', '#c48fa4', rough=0.52, sss=0.06, bump=0.28, scale=9.0, var=0.04, spec=0.30)
 def blob_curve(name, ctrl, mm, n=72):
     """ctrl = [(x, y, z, r), ...]: smooth clay sausage built from overlapping spheres (for soft rolls)."""
@@ -675,7 +676,7 @@ vary_tube('rimR', ctrlR, M_LID, res=6)
 
 # ---------------------------------------------------------------- puffy upper eyelids: skin-coloured hood arcing over each eyeball (in front of its top)
 log('upper lids')
-for i, (pa0, pa1) in enumerate(((196.0, 30.0), (-10.0, 148.0))):
+for i, (pa0, pa1) in enumerate(((196.0, 12.0), (-10.0, 168.0))):
     ex, ey, ez, Rx, Ry, Rz = EYES[i]
     ctrl = []
     n = 16
@@ -694,7 +695,7 @@ for i, (pa0, pa1) in enumerate(((196.0, 30.0), (-10.0, 148.0))):
     pts = []
     for k in range(11):
         t = k / 10.0
-        phi = math.radians((pa0 + 16.0) + ((pa1 - 16.0) - (pa0 + 16.0)) * t)
+        phi = math.radians((pa0 + 10.0) + ((pa1 - 6.0) - (pa0 + 10.0)) * t)
         sna = math.sin(math.pi * t) ** 0.8
         x = ex + Rx * 1.10 * math.cos(phi)
         z = ez + Rz * 1.10 * math.sin(phi) + 0.030 * sna + 0.006
