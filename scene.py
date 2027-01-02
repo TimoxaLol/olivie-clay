@@ -406,9 +406,9 @@ bg.inputs['Color'].default_value = (0.010, 0.012, 0.026, 1.0); bg.inputs['Streng
 
 # ------------------------------------------------------------------ materials
 M_SKIN = clay('skin', '#db9e9e', rough=0.5, sss=0.05, bump=0.38, scale=9.0, var=0.035)
-M_SKIN2 = clay('skin_girl', '#e2a092', rough=0.5, sss=0.09, bump=0.38, scale=9.0, var=0.045)
+M_SKIN2 = clay('skin_girl', '#e8aa94', rough=0.5, sss=0.09, bump=0.38, scale=9.0, var=0.045)
 M_BLUSH = clay('blush', '#de8894', rough=0.55, sss=0.05, bump=0.3, scale=9.0, var=0.04)
-M_NOSE = clay('nose', '#dc9c9e', rough=0.5, sss=0.08, bump=0.35, scale=9.0, var=0.04)
+M_NOSE = clay('nose', '#dd9d9f', rough=0.5, sss=0.08, bump=0.35, scale=9.0, var=0.04)
 M_EYE = mat('eyewhite', '#e3dfe9', rough=0.06, coat=1.0, coat_r=0.015, spec=0.6)
 M_IRIS_D = mat('iris_dark', '#122c0c', rough=0.45, spec=0.35)
 M_IRIS_B = mat('iris_bright', '#86b93c', rough=0.45, spec=0.35)
@@ -422,10 +422,10 @@ M_BAGRED = clay('bag_red', BAG_COL, rough=0.55, sss=0.04, bump=0.2, scale=12.0, 
 M_BAG2 = clay('bag2', BAG2_COL, rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
 M_BAG = clay('eyebag', BAG_COL if REDNESS >= 1.2 else '#dca3a3', rough=0.55, sss=0.04, bump=0.2, scale=12.0, var=0.06)
 M_WRINK = clay('wrinkle', '#c38884', rough=0.55, bump=0.1, var=0.05)
-M_BROW = clay('brow', '#66351c', rough=0.50, sss=0.02, bump=0.35, scale=10.0, var=0.05, spec=0.28)
-M_GIRLBROW = clay('girl_brow', '#9a4a2c', rough=0.5, sss=0.03, bump=0.25, scale=10.0, var=0.05)
-M_MOUTH = clay('mouth', '#6a2430', rough=0.5, bump=0.2, var=0.05)
-M_MOUTHD = mat('mouth_dark', '#42141e', rough=0.55, spec=0.2)
+M_BROW = clay('brow', '#6f4330', rough=0.50, sss=0.02, bump=0.35, scale=10.0, var=0.05, spec=0.28)
+M_GIRLBROW = clay('girl_brow', '#9c4a35', rough=0.5, sss=0.03, bump=0.25, scale=10.0, var=0.05)
+M_MOUTH = clay('mouth', '#9a5562', rough=0.5, bump=0.2, var=0.05)
+M_MOUTHD = mat('mouth_dark', '#57222d', rough=0.55, spec=0.2)
 M_REDDOT = mat('red_dot', '#b01830', rough=0.35, coat=0.5)
 M_WIRE = mat('wire', '#1c2636', rough=0.5, spec=0.2)
 M_HAIR = clay('hair_blonde', '#e6cc9c', rough=0.5, sss=0.05, bump=0.35, scale=8.0, var=0.05)
@@ -449,14 +449,14 @@ M_EGG = clay('egg', '#f1bb1d', rough=0.5, bump=0.35, scale=14.0, var=0.05)
 M_WHITE = clay('cube_white', '#ece2cc', rough=0.5, bump=0.3, scale=14.0, var=0.03)
 M_DILL = clay('dill', '#2c8a24', rough=0.5, bump=0.2, var=0.08)
 M_POD = clay('pod', '#3f9430', rough=0.45, bump=0.2, scale=10.0, var=0.08)
-M_GIRLHAIR = clay('girlhair', '#b02b26', rough=0.44, sss=0.03, bump=0.5, scale=12.0, var=0.08)
-M_GIRLHAIR2 = clay('girlhair2', '#9c2226', rough=0.44, sss=0.03, bump=0.5, scale=12.0, var=0.08)
-M_GIRLHAIR3 = clay('girlhair3', '#c63a30', rough=0.44, sss=0.03, bump=0.5, scale=12.0, var=0.08)
-M_GIRLHAT = clay('girlhat', '#b0122a', rough=0.38, sss=0.03, bump=0.3, scale=9.0, var=0.05)
-M_YELLOW = clay('yellow_cloth', '#cf8f33', rough=0.5, sss=0.04, bump=0.45, scale=9.0, var=0.07)
+M_GIRLHAIR = clay('girlhair', '#c94a30', rough=0.44, sss=0.03, bump=0.5, scale=12.0, var=0.08)
+M_GIRLHAIR2 = clay('girlhair2', '#b23c28', rough=0.44, sss=0.03, bump=0.5, scale=12.0, var=0.08)
+M_GIRLHAIR3 = clay('girlhair3', '#d65a3c', rough=0.44, sss=0.03, bump=0.5, scale=12.0, var=0.08)
+M_GIRLHAT = clay('girlhat', '#c2182f', rough=0.36, sss=0.03, bump=0.3, scale=9.0, var=0.05)
+M_YELLOW = clay('yellow_cloth', '#cd8740', rough=0.5, sss=0.04, bump=0.45, scale=9.0, var=0.07)
 M_GIRL_IRIS = mat('girl_iris', '#0f4058', rough=0.35, spec=0.4)
 M_GIRL_PUP = mat('girl_pupil', '#070d14', rough=0.12, coat=0.7)
-M_FRAME = clay('frame_white', '#d8c8b4', rough=0.5, bump=0.25, scale=5.0, var=0.04)
+M_FRAME = clay('frame_white', '#e4d8c6', rough=0.5, bump=0.25, scale=5.0, var=0.04)
 M_GOLDTRIM = clay('gold_trim', '#b0802c', rough=0.4, metal=0.7, bump=0.3, scale=22.0, var=0.08, sss=0.0)
 M_REDWOOD = wood('redwood', '#8c2f2b', '#5e1e20', rough=0.5, scale=1.6, axis='X', bump=0.2)
 M_REDBEAM = clay('red_beam', '#7a1c14', rough=0.5, bump=0.25, scale=6.0, var=0.06)
@@ -498,26 +498,38 @@ def face_y(x, z, out=0.0):
     return min(_ey(HEAD_C, HEAD_R, x, z), _ey(JAW_C, JAW_R, x, z)) - out
 sph('head', HEAD_C, HEAD_R, M_SKIN)
 sph('jaw', JAW_C, JAW_R, M_SKIN)
-M_EAR = clay('ear', '#dda09f', rough=0.52, sss=0.06, bump=0.35, scale=9.0, var=0.04)
-sph('earL', (-0.945, 0.06, 2.28), (0.080, 0.110, 0.130), M_EAR, rot=(0, math.radians(10), 0))
-sph('earR', (0.965, 0.06, 2.26), (0.080, 0.110, 0.130), M_EAR, rot=(0, math.radians(-10), 0))
+M_EAR = clay('ear', '#dfa3a3', rough=0.52, sss=0.06, bump=0.35, scale=9.0, var=0.04)
+M_EAR_IN = clay('ear_in', '#c4828c', rough=0.55, sss=0.05, bump=0.30, scale=9.0, var=0.04)
+# soft round ears sticking out at eye-bottom level (measured on the 5x ear crop)
+sph('earL', (-0.885, 0.05, 2.285), (0.085, 0.105, 0.090), M_EAR, rot=(0, math.radians(10), 0))
+sph('earLi', (-0.918, -0.020, 2.285), (0.050, 0.065, 0.058), M_EAR_IN, rot=(0, math.radians(10), 0))
+sph('earR', (1.045, 0.05, 2.235), (0.085, 0.105, 0.090), M_EAR, rot=(0, math.radians(-10), 0))
+sph('earRi', (1.078, -0.020, 2.235), (0.050, 0.065, 0.058), M_EAR_IN, rot=(0, math.radians(-10), 0))
 
 # ---------------------------------------------------------------- eyes
-# Big glossy clay eyeballs (asymmetric like the sculpt: the screen-left one is wider).
-# (ex, ey, ez, Rx, Ry, Rz) -- fitted numerically so the visible white matches the reference px
-EYES = [(-0.346, -0.760, 2.258, 0.385, 0.340, 0.335),
-        ( 0.372, -0.750, 2.225, 0.320, 0.320, 0.320)]
-# iris centre offset (world x, z) from the eyeball centre and outer iris radius (measured from ref)
-IRIS_OFF = [(0.041, -0.105), (0.083, -0.108)]
-IRIS_R = [0.176, 0.168]
-GLINT_OFF = [(-0.030, 0.049), (-0.007, 0.044)]   # ONE big white glint on the pupil (upper-left)
-GLINT_R = 0.029
+# Big bulging clay eyeballs measured on the 6x reference eye crop (t_0.5, px/unit 193.5):
+# sclera L spans px 142..296 x 394..526; sclera R spans px 290..430 x 398..530; irises measured separately.
+EYES = [(-0.346, -0.760, 2.258, 0.390, 0.340, 0.352),
+        ( 0.372, -0.750, 2.232, 0.360, 0.330, 0.350)]
+# iris centre offset (world x, z) from the eyeball centre and OUTER (dark limbal ring) radius
+IRIS_OFF = [(0.041, -0.092), (0.088, -0.092)]
+IRIS_R = [0.207, 0.196]
+GLINT_OFF = [(-0.039, 0.059), (-0.021, 0.072)]   # ONE big white glint per eye (upper-left on the pupil)
+GLINT_R = [0.044, 0.041]
 M_EYE_PLAIN = mat('eyewhite_plain', '#e4e0ea', rough=0.06, coat=1.0, coat_r=0.015, spec=0.6)
 
-def sclera_mat(name, wloc, sgn):
-    """Wet glossy eyeball: mostly clean off-white clay with only a soft rose tint bleeding in
-    from the periphery/corners plus a few faint marbled capillaries near the canthi (the whole
-    thing scales with --redness: at the default it is barely there, at 1.5+ it turns bloodshot)."""
+SCLERA_IMG = None
+_sc_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tex', 'sclera.png')
+if os.path.exists(_sc_path):
+    SCLERA_IMG = bpy.data.images.load(_sc_path)
+    try: SCLERA_IMG.colorspace_settings.name = 'sRGB'
+    except Exception: pass
+
+def sclera_mat(name, sgn):
+    """Wet glossy eyeball painted with the baked blood-vessel TEXTURE (tex/sclera.png):
+    clean off-white clay in front, rose blush + fine branching capillaries toward the corners/limbus.
+    The redness is one real image texture (RGB colour + A mask), mixed over clean white by --redness.
+    Texture baked by tools/make_sclera_tex.py (equirectangular: lon=atan2(sgn*x,-y), lat=asin(z))."""
     if name in _MATS: return _MATS[name]
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; b = nt.nodes.get('Principled BSDF')
@@ -526,7 +538,13 @@ def sclera_mat(name, wloc, sgn):
         b.inputs['Coat Weight'].default_value = 1.0; b.inputs['Coat Roughness'].default_value = 0.02
         b.inputs['Specular IOR Level'].default_value = 0.55
     except Exception: pass
+    Rr = min(REDNESS, 2.2)
+    if SCLERA_IMG is None or not SCLERA_IMG.has_data:
+        b.inputs['Base Color'].default_value = hx('#e6e4ec')
+        _MATS[name] = m
+        return m
     obj = nt.nodes.new('ShaderNodeTexCoord').outputs['Object']
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(obj, sep.inputs[0])
     def mth(op, a, b_=None, clamp=False):
         n = nt.nodes.new('ShaderNodeMath'); n.operation = op; n.use_clamp = clamp
         for idx, v in enumerate((a, b_)):
@@ -534,51 +552,29 @@ def sclera_mat(name, wloc, sgn):
             if isinstance(v, (int, float)): n.inputs[idx].default_value = v
             else: nt.links.new(v, n.inputs[idx])
         return n.outputs[0]
-    def vdot(vec):
-        n = nt.nodes.new('ShaderNodeVectorMath'); n.operation = 'DOT_PRODUCT'
-        n.inputs[1].default_value = vec; nt.links.new(obj, n.inputs[0]); return n.outputs['Value']
-    def smooth(v, a, b_):
-        n = nt.nodes.new('ShaderNodeMapRange'); n.interpolation_type = 'SMOOTHSTEP'
-        n.inputs['From Min'].default_value = a; n.inputs['From Max'].default_value = b_
-        n.inputs['To Min'].default_value = 0.0; n.inputs['To Max'].default_value = 1.0
-        nt.links.new(v, n.inputs['Value']); return n.outputs[0]
-    def fnoise(scale, detail, rough, dist):
-        n = nt.nodes.new('ShaderNodeTexNoise')
-        n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail
-        try:
-            n.inputs['Roughness'].default_value = rough; n.inputs['Distortion'].default_value = dist
-        except Exception: pass
-        nt.links.new(obj, n.inputs['Vector']); return n.outputs['Fac']
-    Rr = min(REDNESS, 2.2)
-    dotg = vdot(wloc)
-    r = mth('SQRT', mth('SUBTRACT', 1.0, mth('MULTIPLY', dotg, dotg), clamp=True), clamp=True)
-    # radial rose wash creeping in from the limbus (mostly at the very edge)
-    per = smooth(r, 0.80 - 0.07 * Rr, 0.97)
-    # corners of the eye (inner + outer canthus, slightly below the horizontal axis)
-    lat = mth('ABSOLUTE', vdot((sgn * 0.95, 0.0, -0.30)))
-    cor = mth('MULTIPLY', smooth(lat, 0.68 - 0.10 * Rr, 0.990), smooth(r, 0.56, 0.86))
-    reg = mth('ADD', mth('MULTIPLY', per, 0.55, clamp=True), mth('MULTIPLY', cor, 0.90, clamp=True), clamp=True)
-    # faint capillary filigree = iso-contour lines of a gently distorted noise
-    n1 = fnoise(3.6, 6.0, 0.60, 1.15)
-    ramp = nt.nodes.new('ShaderNodeValToRGB'); cr = ramp.color_ramp
-    cr.elements[0].position = 0.470; cr.elements[0].color = (0, 0, 0, 1)
-    cr.elements[1].position = 0.497; cr.elements[1].color = (1, 1, 1, 1)
-    ee = cr.elements.new(0.515); ee.color = (1, 1, 1, 1)
-    ee = cr.elements.new(0.542); ee.color = (0, 0, 0, 1)
-    nt.links.new(n1, ramp.inputs['Fac'])
-    lines = ramp.outputs['Color']
-    n2 = fnoise(2.4, 3.0, 0.55, 0.35)
-    wash = smooth(n2, 0.36, 0.70)
-    washv = mth('MULTIPLY', mth('MULTIPLY', reg, mth('ADD', 0.30, mth('MULTIPLY', wash, 0.55), clamp=True), clamp=True), 0.58 + 0.34 * Rr, clamp=True)
-    vein = mth('MULTIPLY', mth('MULTIPLY', reg, lines, clamp=True), 0.44 + 0.48 * Rr, clamp=True)
-    tot = mth('ADD', washv, vein, clamp=True)
-    cr2 = nt.nodes.new('ShaderNodeValToRGB'); c2 = cr2.color_ramp
-    c2.elements[0].position = 0.0; c2.elements[0].color = hx('#e2e0e9')
-    c2.elements[1].position = 1.0; c2.elements[1].color = hx('#b9636f')
-    e = c2.elements.new(0.28); e.color = hx('#d8c5cb')
-    e = c2.elements.new(0.60); e.color = hx('#cb9da7')
-    nt.links.new(tot, cr2.inputs['Fac'])
-    nt.links.new(cr2.outputs['Color'], b.inputs['Base Color'])
+    # spherical lookup: lon = atan2(sgn*x, -y), lat = asin(z)
+    lon = mth('ARCTAN2', mth('MULTIPLY', sep.outputs['X'], float(sgn)), mth('MULTIPLY', sep.outputs['Y'], -1.0))
+    lat = mth('ARCSINE', sep.outputs['Z'])
+    u = mth('ADD', mth('MULTIPLY', lon, 1.0 / (2.0 * math.pi)), 0.5)
+    v = mth('ADD', mth('MULTIPLY', lat, 1.0 / math.pi), 0.5)
+    cmb = nt.nodes.new('ShaderNodeCombineXYZ')
+    nt.links.new(u, cmb.inputs['X']); nt.links.new(v, cmb.inputs['Y']); cmb.inputs['Z'].default_value = 0.0
+    tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = SCLERA_IMG
+    tex.interpolation = 'Cubic'; tex.extension = 'REPEAT'
+    nt.links.new(cmb.outputs[0], tex.inputs['Vector'])
+    k = min(0.34 + 0.55 * Rr, 1.0)
+    fac = mth('MULTIPLY', tex.outputs['Alpha'], k, clamp=True)
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'
+    sa = sb = sr = None
+    for s in mx.inputs:
+        if s.name == 'A' and s.type == 'RGBA': sa = s
+        if s.name == 'B' and s.type == 'RGBA': sb = s
+    for s in mx.outputs:
+        if s.name == 'Result' and s.type == 'RGBA': sr = s
+    sa.default_value = hx('#ebebf2')
+    nt.links.new(tex.outputs['Color'], sb)
+    nt.links.new(fac, mx.inputs[0])
+    nt.links.new(sr, b.inputs['Base Color'])
     _MATS[name] = m
     return m
 
@@ -597,40 +593,40 @@ for i, (ex, ey, ez, Rx, Ry, Rz) in enumerate(EYES):
     ec = Vector((ex, ey, ez))
     gx, gz = IRIS_OFF[i]
     u = Vector((gx / Rx, 0.0, gz / Rz)); u.y = -math.sqrt(max(1.0 - u.length_squared, 0.01)); u.normalize()
-    wloc = (u.x, u.y, u.z)
-    sph('eyeball%d' % i, ec, (Rx, Ry, Rz), sclera_mat('sclera%d' % i, wloc, -1.0 if ex < 0 else 1.0))
+    sph('eyeball%d' % i, ec, (Rx, Ry, Rz), sclera_mat('sclera%d' % i, -1.0 if ex < 0 else 1.0))
     Ps = ec + Vector((Rx * u.x, Ry * u.y, Rz * u.z))
     Ns = Vector((u.x / Rx, u.y / Ry, u.z / Rz)).normalized()
-    rs = IRIS_R[i] / 0.176
-    # concentric clay lenses: thin dark limbal ring, bright green iris, huge glossy black pupil
-    for nm, rr, th, off, mm in (('irisd%d' % i, 0.195 * rs, 0.046, -0.006, M_IRIS_D),
-                                ('irisb%d' % i, 0.175 * rs, 0.050, 0.000, M_IRIS_B),
-                                ('pup%d' % i, 0.128 * rs, 0.056, 0.004, M_PUPIL)):
+    rs = IRIS_R[i] / 0.207
+    # concentric clay lenses: dark forest limbal ring, bright yellow-green iris, big black pupil
+    for nm, rr, th, off, mm in (('irisd%d' % i, 1.000 * rs, 0.040, -0.006, M_IRIS_D),
+                                ('irisb%d' % i, 0.850 * rs, 0.046, 0.000, M_IRIS_B),
+                                ('pup%d' % i, 0.615 * rs, 0.054, 0.005, M_PUPIL)):
         sph(nm, Ps + Ns * off, (rr, rr, th), mm, orient(Ns))
     # ONE big white glint, upper-left on the pupil (as in the reference)
     gx0, gz0 = GLINT_OFF[i]
-    sph('glint%d' % i, Ps + Vector((gx0, 0.0, gz0)) + Ns * 0.055, (GLINT_R * rs, GLINT_R * rs, 0.014), M_GLINT, orient(Ns))
+    sph('glint%d' % i, Ps + Vector((gx0, 0.0, gz0)) + Ns * 0.055, (GLINT_R[i], GLINT_R[i], 0.014), M_GLINT, orient(Ns))
 
 # ---------------------------------------------------------------- brows: thick caramel clay sausages (measured px)
 log('brows')
-brow_ctrl = [([(163, 369), (178, 359), (197, 352), (220, 351), (241, 357), (257, 370)], 0.037),
-             ([(323, 382), (342, 371), (365, 364), (391, 365), (409, 373), (417, 381)], 0.033)]
+brow_ctrl = [([(162, 370), (178, 359), (197, 351), (219, 350), (241, 357), (258, 370)], 0.043),
+             ([(322, 382), (342, 371), (365, 363), (391, 364), (409, 373), (418, 382)], 0.039)]
 for bi, (bpx, br) in enumerate(brow_ctrl):
     pts = []
     for (px, py) in bpx:
         x = (px - 288.0) / 193.47; z = 1.99 + (512.0 - py) / 193.47
-        pts.append((x, face_y(x, z) - 0.022, z))
+        pts.append((x, face_y(x, z) - 0.024, z))
     sm = smooth_pts(pts, 22)
     ctrl = []
     for k, p in enumerate(sm):
         t = k / (len(sm) - 1.0)
-        taper = 0.86 + 0.14 * math.sin(math.pi * t) ** 0.35
+        taper = 0.84 + 0.16 * math.sin(math.pi * t) ** 0.35
         ctrl.append((p[0], p[1], p[2], br * taper))
     vary_tube('brow%d' % bi, ctrl, M_BROW, res=5)
 
-# ---------------------------------------------------------------- eyelid rims: smooth dark-plum 3D bands seated ON the eyeballs
+# ---------------------------------------------------------------- eyelid rims: THIN plum eyeliner hugging the eyeballs + pointed V on the bridge
 log('rims')
-M_LID = clay('eyelid_rim3d', '#190c12', rough=0.50, sss=0.01, bump=0.20, scale=10.0, var=0.04, spec=0.22)
+M_LID = clay('eyelid_rim3d', '#4d2434', rough=0.40, sss=0.015, bump=0.16, scale=10.0, var=0.04, spec=0.38)
+M_LIDFOLD = clay('eyelid_fold', '#cf9dab', rough=0.52, sss=0.06, bump=0.28, scale=9.0, var=0.04, spec=0.30)
 def blob_curve(name, ctrl, mm, n=72):
     """ctrl = [(x, y, z, r), ...]: smooth clay sausage built from overlapping spheres (for soft rolls)."""
     sm = smooth_pts([c[:3] for c in ctrl], n)
@@ -638,99 +634,154 @@ def blob_curve(name, ctrl, mm, n=72):
     for k, p in enumerate(sm):
         sph('%s_%d' % (name, k), p, rr[k][0], mm)
 
-dip_y = face_y(0.030, 2.352) - 0.028
-dip = (0.030, dip_y, 2.352)
-# left eye rim: fat blob hanging down the outer side, sweeps over the top, dives into the centre V
-rimL = [(205, 0.049), (197, 0.053), (187, 0.052), (176, 0.046), (164, 0.040), (149, 0.036),
-        (132, 0.034), (114, 0.033), (96, 0.032), (78, 0.031), (61, 0.030), (46, 0.029),
-        (33, 0.028), (22, 0.026)]
-ctrlL = []
-for (phi, r) in rimL:
-    x, y, z = eye_surf(0, 0.945, phi, out=r * 0.50 + 0.006)
-    ctrlL.append((x, y, z, r))
-ctrlL += [(-0.014, dip_y + 0.022, 2.350, 0.026), (0.008, dip_y + 0.010, 2.354, 0.022), dip + (0.019,)]
-ctrlL = [(p[0], p[1], p[2], p[3]) for p in smooth_pts(ctrlL, 90)]
+# V point on the nose bridge between the eyes (ref px 290, 440)
+vx, vz = 0.010, 2.362
+vy = face_y(vx, vz) - 0.045
+def rim_arc(i, lst, inner_phi, s=0.975):
+    """Build [(x,y,z,r)] along an eyeball rim arc hugging the eye surface."""
+    out = []
+    for (phi, r) in lst:
+        x, y, z = eye_surf(i, s, phi, out=r * 0.30)
+        out.append((x, y, z, r))
+    return out
+
+def rim_arm(i, inner_phi, s=0.975):
+    """Points from inner rim end down to the bridge V tip (V first, then 0.7, 0.35)."""
+    xi, yi, zi = eye_surf(i, s, inner_phi, out=0.005)
+    out = []
+    for tkk, rr in ((1.0, 0.019), (0.68, 0.020), (0.34, 0.021)):
+        x = xi * (1 - tkk) + vx * tkk
+        z = zi * (1 - tkk) + vz * tkk
+        y = yi * (1 - tkk) + vy * tkk
+        out.append((x, y, z, rr))
+    return out
+
+# left rim: from the V tip up the inner arm, thin over the top, fat blob on the outer corner + thin tail
+rimL = [(-12, 0.019), (-4, 0.023), (8, 0.036), (20, 0.031), (36, 0.027), (54, 0.025),
+        (72, 0.024), (92, 0.024), (112, 0.024), (132, 0.025), (150, 0.026), (165, 0.028),
+        (178, 0.032), (190, 0.040), (199, 0.040), (208, 0.027), (216, 0.018)]
+ctrlL = rim_arm(0, -12) + rim_arc(0, rimL, -12)
+ctrlL = [(p[0], p[1], p[2], p[3]) for p in smooth_pts(ctrlL, 120)]
 vary_tube('rimL', ctrlL, M_LID, res=6)
-# right eye rim: blob at the outer right, over the top, long tail reaching the centre V on the bridge
-rimR = [(-27, 0.045), (-20, 0.049), (-11, 0.048), (-1, 0.044), (10, 0.038), (23, 0.035),
-        (38, 0.033), (56, 0.031), (76, 0.031), (96, 0.030), (112, 0.029), (126, 0.028),
-        (138, 0.026), (147, 0.025)]
-ctrlR = []
-for (phi, r) in rimR:
-    x, y, z = eye_surf(1, 0.945, phi, out=r * 0.50 + 0.006)
-    ctrlR.append((x, y, z, r))
-ctrlR += [(0.100, dip_y + 0.018, 2.350, 0.025), (0.062, dip_y + 0.008, 2.352, 0.022), dip + (0.019,)]
-ctrlR = [(p[0], p[1], p[2], p[3]) for p in smooth_pts(ctrlR, 90)]
+# right rim: V tip -> inner arm -> thin over the top -> outer blob + tail
+rimR = [(186, 0.018), (174, 0.022), (162, 0.027), (150, 0.028), (136, 0.026), (120, 0.025),
+        (102, 0.024), (84, 0.024), (66, 0.025), (48, 0.027), (32, 0.031), (18, 0.036),
+        (6, 0.041), (-5, 0.040), (-14, 0.027), (-20, 0.018)]
+ctrlR = rim_arm(1, 186) + rim_arc(1, rimR, 186)
+ctrlR = [(p[0], p[1], p[2], p[3]) for p in smooth_pts(ctrlR, 120)]
 vary_tube('rimR', ctrlR, M_LID, res=6)
 
-# ---------------------------------------------------------------- lower lids: thick 3D flesh rolls hugging the eyeballs
+# ---------------------------------------------------------------- puffy upper eyelids: skin-coloured hood arcing over each eyeball (in front of its top)
+log('upper lids')
+for i, (pa0, pa1) in enumerate(((196.0, 4.0), (-6.0, 176.0))):
+    ex, ey, ez, Rx, Ry, Rz = EYES[i]
+    ctrl = []
+    n = 16
+    for k in range(n + 1):
+        t = k / n
+        phi = math.radians(pa0 + (pa1 - pa0) * t)
+        sna = math.sin(math.pi * t) ** 0.75
+        r = 0.028 + 0.062 * sna
+        x = ex + Rx * 1.005 * math.cos(phi)
+        z = ez + Rz * 1.005 * math.sin(phi) + 0.015 * sna
+        y = ey - Ry * (0.26 + 0.34 * sna)
+        ctrl.append((x, y, z, r))
+    ctrl = [(p[0], p[1], p[2], p[3]) for p in smooth_pts(ctrl, 40)]
+    vary_tube('lidhood%d' % i, ctrl, M_LIDFOLD, res=6)
+    # thin darker crease above the hood (edge of the lid fold against the brow bone)
+    pts = []
+    for k in range(11):
+        t = k / 10.0
+        phi = math.radians((pa0 + 26.0) + ((pa1 - 26.0) - (pa0 + 26.0)) * t)
+        sna = math.sin(math.pi * t) ** 0.8
+        x = ex + Rx * 1.08 * math.cos(phi)
+        z = ez + Rz * 1.08 * math.sin(phi) + 0.060 * sna + 0.012
+        pts.append((x, face_y(x, z) - 0.008, z))
+    tube('lidcreaseU%d' % i, smooth_pts(pts, 24), 0.0065, M_WRINK, res=2)
+
+# ---------------------------------------------------------------- lower lids: fat 3D flesh rolls hugging the eyeballs + creases + second bag fold
 log('lids')
-M_ROLL = clay('lid_roll', '#d79a9e' if REDNESS < 1.2 else '#cb7880', rough=0.5, sss=0.06, bump=0.3, scale=9.0, var=0.04)
+M_ROLL = clay('lid_roll', '#d79aa2' if REDNESS < 1.2 else '#cb7880', rough=0.5, sss=0.07, bump=0.30, scale=9.0, var=0.04)
 M_LIDLINE = clay('lid_line', '#cf7180' if REDNESS < 1.2 else '#b84454', rough=0.42, sss=0.05, bump=0.12, scale=12.0, var=0.04)
-M_EYESH = clay('eyeshadow', '#d6a1a8', rough=0.56, sss=0.04, bump=0.18, scale=9.0, var=0.03)
-for i, (a0, a1) in enumerate(((198.0, 344.0), (200.0, 345.0))):
-    n = 34
+M_EYESH = clay('eyeshadow', '#d7a3b2', rough=0.56, sss=0.05, bump=0.18, scale=9.0, var=0.03)
+M_BAG2R = clay('bag_soft', '#d49ea6' if REDNESS < 1.2 else '#c0707c', rough=0.52, sss=0.06, bump=0.25, scale=10.0, var=0.04)
+def roll_r(t, outer=0.0):
+    # thick plump bag under the eye, slightly fatter toward the outer half
+    return 0.044 + 0.038 * (math.sin(math.pi * t) ** 0.62) * (1.0 + outer * (t - 0.42))
+for i, (a0, a1, outer) in enumerate(((188.0, 350.0, 0.22), (190.0, 351.0, 0.20))):
+    n = 44
     ctrl = []
     for k in range(n + 1):
         t = k / n
         phi = a0 + (a1 - a0) * t
-        r = 0.026 + 0.027 * (math.sin(math.pi * t) ** 0.65)
-        x, y, z = eye_surf(i, 0.94, phi, out=r * 0.50 + 0.002)
+        r = roll_r(t, outer)
+        x, y, z = eye_surf(i, 0.925, phi, out=r * 0.36 + 0.004)
         ctrl.append((x, y, z, r))
-    blob_curve('roll%d' % i, ctrl, M_ROLL, n=84)
-    # waterline: thin pink/red margin where the sclera meets the roll (thickens with --redness)
+    ctrl = [(p[0], p[1], p[2], p[3]) for p in smooth_pts(ctrl, 96)]
+    vary_tube('roll%d' % i, ctrl, M_ROLL, res=6)
+    # waterline: thin rose-pink margin where the sclera meets the roll (thickens with --redness)
     pts = []
+    for k in range(29):
+        t = k / 28.0
+        phi = (a0 + 8.0) + (a1 - a0 - 16.0) * t
+        pts.append(eye_surf(i, 0.972, phi, out=roll_r(t, outer) * 0.10))
+    tube('waterline%d' % i, smooth_pts(pts, 34), 0.0075 + 0.005 * min(REDNESS, 2.0), M_BAGRED, res=3)
+    # two fine crease lines under the roll (layered bag like the sculpt)
+    for cj, (ph0, ph1, offk, rr) in enumerate(((214.0, 336.0, 1.02, 0.0065), (222.0, 330.0, 1.22, 0.0055))):
+        pts = []
+        for k in range(21):
+            t = k / 20.0
+            phi = ph0 + (ph1 - ph0) * t
+            tm = min(max((phi - a0) / (a1 - a0), 0.0), 1.0)
+            r = roll_r(tm, outer)
+            pts.append(eye_surf(i, 0.925, phi, out=r * 0.36 + r * offk))
+        tube('lidcrease%d_%d' % (i, cj), smooth_pts(pts, 26), rr, M_WRINK, res=2)
+    # second, softer bag fold below the creases (puffy under-eye volume on the cheek)
+    ctrl2 = []
     for k in range(25):
         t = k / 24.0
-        phi = (a0 + 7.0) + (a1 - a0 - 14.0) * t
-        pts.append(eye_surf(i, 0.965, phi, out=0.0))
-    tube('waterline%d' % i, smooth_pts(pts, 28), 0.0075 + 0.006 * min(REDNESS, 2.0), M_BAGRED, res=3)
-    # soft crease under the roll
-    pts = []
-    for k in range(17):
-        t = k / 16.0
-        phi = 232.0 + 80.0 * t
-        r = 0.026 + 0.027 * (math.sin(math.pi * (phi - a0) / (a1 - a0)) ** 0.65)
-        pts.append(eye_surf(i, 0.94, phi, out=r * 0.50 + 0.034))
-    tube('lidcrease%d' % i, smooth_pts(pts, 22), 0.0065, M_WRINK, res=2)
+        phi = 206.0 + 132.0 * t
+        tm = min(max((phi - a0) / (a1 - a0), 0.0), 1.0)
+        r = roll_r(tm, outer)
+        r2 = 0.016 + 0.040 * (math.sin(math.pi * t) ** 0.8)
+        x, y, z = eye_surf(i, 0.925, phi, out=r * 0.36 + r * 0.95 + r2 * 0.25)
+        ctrl2.append((x, y, z, r2))
+    ctrl2 = [(p[0], p[1], p[2], p[3]) for p in smooth_pts(ctrl2, 60)]
+    vary_tube('bagfold%d' % i, ctrl2, M_BAG2R, res=5)
 
-# soft rosy eyeshadow band on the face just above each rim
-for i, (a0, a1) in enumerate(((40.0, 145.0), (38.0, 143.0))):
+# soft rosy eyeshadow band on the face just above each lid fold
+for i, (a0, a1) in enumerate(((44.0, 142.0), (40.0, 140.0))):
     ex, ey, ez, Rx, Ry, Rz = EYES[i]
     ctrl = []
     for k in range(13):
         t = k / 12.0
         phi = math.radians(a0 + (a1 - a0) * t)
-        x = ex + Rx * 1.145 * math.cos(phi); z = ez + Rz * 1.145 * math.sin(phi) + 0.004
-        y = face_y(x, z) - 0.006
-        r = 0.016 + 0.026 * math.sin(math.pi * t) ** 0.8
+        x = ex + Rx * 1.18 * math.cos(phi); z = ez + Rz * 1.18 * math.sin(phi) + 0.075
+        y = face_y(x, z) - 0.004
+        r = 0.020 + 0.034 * math.sin(math.pi * t) ** 0.8
         ctrl.append((x, y, z, r))
-    blob_curve('eshadow%d' % i, ctrl, M_EYESH, n=40)
+    ctrl = [(p[0], p[1], p[2], p[3]) for p in smooth_pts(ctrl, 30)]
+    vary_tube('eshadow%d' % i, ctrl, M_EYESH, res=5)
 
-# tiny squiggles on the nose bridge between the eyes
-for j, (bx, bz, sx_, dz) in enumerate(((-0.075, 2.40, 0.7, 0.05), (0.115, 2.36, -0.6, 0.04), (-0.045, 2.46, 0.5, 0.035))):
+# tiny wrinkle squiggles on the nose bridge / inner eye corners (as on the sculpt)
+for j, (bx, bz, sx_, dz) in enumerate(((-0.105, 2.415, 0.8, 0.060), (0.135, 2.395, -0.7, 0.050), (-0.075, 2.320, 0.6, 0.040), (0.095, 2.300, -0.5, 0.035))):
     pts = []
     for k in range(7):
         t = k / 6.0
-        x = bx + sx_ * 0.075 * t; z = bz + dz * math.sin(t * 3.2) + 0.015 * t
-        pts.append((x, face_y(x, z) - 0.010, z))
-    tube('bridge%d' % j, pts, 0.0045, M_WRINK, res=2)
+        x = bx + sx_ * 0.070 * t; z = bz + dz * math.sin(t * 3.2) + 0.014 * t
+        z = min(z, 2.46)
+        pts.append((x, face_y(x, z) - 0.012, z))
+    tube('bridge%d' % j, pts, 0.0048, M_WRINK, res=2)
 
-# nose (pink ball, ref centre px 301,540 r~26px)
-nx, nz = 0.081, 1.818
-sph('nose', (nx, face_y(nx, nz) - 0.088, nz), (0.152, 0.125, 0.140), M_NOSE)
-# mouth: thin almond-shaped lip (ref px 255..338, py 581..588) with a darker crease
-mx, mz = P(296, 584, -0.70)
-sph('mouth', (mx, face_y(mx, mz) - 0.016, mz), (0.262, 0.032, 0.026), M_MOUTH)
-mc = [(259, 585), (275, 584), (296, 584), (317, 584), (333, 585)]
-tube('mouth_crease', smooth_pts([(P(px, py, -0.70)[0], face_y(P(px, py, -0.70)[0], P(px, py, -0.70)[1]) - 0.020, P(px, py, -0.70)[1]) for (px, py) in mc], 18), 0.006, M_MOUTHD, res=3)
-
-# cheeks blush (rosy clay discs, ref L ~ (146,553), R ~ (420,517))
-for nm, px, py, sx, sz in (('blushL', 161, 551, 0.140, 0.118), ('blushR', 403, 523, 0.132, 0.112)):
-    x, z = P(px, py, -0.62)
-    y = face_y(x, z, out=0.0)
-    nrm = Vector(((x - HEAD_C.x) / HEAD_R.x ** 2, (y - HEAD_C.y) / HEAD_R.y ** 2, (z - HEAD_C.z) / HEAD_R.z ** 2)).normalized()
-    sph(nm, (x, y + 0.004, z), (sx, sz, 0.022), M_BLUSH, orient(nrm))
+# nose (soft pink ball, ref centre px 301, 538 r~25px)
+nx, nz = 0.070, 1.842
+sph('nose', (nx, face_y(nx, nz) - 0.078, nz), (0.136, 0.112, 0.122), M_NOSE)
+# mouth: two soft mauve lips (ref px 255..338, py 573..592) with a darker crease between them
+mx, mz = P(296, 583, -0.70)
+sph('lipU', (mx, face_y(mx, mz + 0.024) - 0.014, mz + 0.024), (0.220, 0.038, 0.027), M_MOUTH)
+sph('lipD', (mx, face_y(mx, mz - 0.022) - 0.012, mz - 0.022), (0.196, 0.044, 0.034), M_MOUTH)
+mc = [(258, 580), (275, 582), (296, 583), (317, 582), (334, 580)]
+tube('mouth_crease', smooth_pts([(P(px, py, -0.70)[0], face_y(P(px, py, -0.70)[0], P(px, py, -0.70)[1]) - 0.032, P(px, py, -0.70)[1]) for (px, py) in mc], 18), 0.006, M_MOUTHD, res=3)
 
 # ---------------------------------------------------------------- hair
 log('hair')
@@ -930,22 +981,23 @@ wbox('upper_wall', -4.7, 4.9, 7.348, 9.6, Y0 + 0.02, Y0 + 0.30, M_UPPERWALL)
 wbox('transom_dark', -4.5, 4.7, 5.90, 6.725, 7.10, 7.22, M_DARKMAROON)
 # posts
 wbox('postA', -2.72, -2.14, 0.0, 7.03, Y0, Y1, M_FRAME)
-wbox('postB', 1.51, 2.05, 0.0, 7.03, Y0 - 0.01, Y1, M_FRAME)
+wbox('postB', 1.44, 1.98, 0.0, 7.03, Y0 - 0.01, Y1, M_FRAME)
 wbox('postL', -4.6, -4.25, 0.0, 7.03, Y0, Y1, M_FRAME)
 wbox('postR', 4.45, 4.80, 0.0, 7.03, Y0, Y1, M_FRAME)
 # gold strips on the outer parts of the posts
 wbox('goldA', -2.645, -2.50, 0.0, 7.03, Y0 - 0.028, Y0 + 0.01, M_GOLDTRIM)
-wbox('goldB', 1.82, 2.005, 0.0, 7.03, Y0 - 0.028, Y0 + 0.01, M_GOLDTRIM)
+wbox('goldB', 1.75, 1.955, 0.0, 7.03, Y0 - 0.028, Y0 + 0.01, M_GOLDTRIM)
 # sills
 wbox('sillL', -4.25, -2.73, 1.35, 1.90, 6.82, 7.45, M_FRAME)
-wbox('sillR', 2.06, 4.45, 1.22, 1.72, 6.80, 7.45, M_FRAME)
+M_SILL = clay('sill_white', '#f1e7d6', rough=0.45, sss=0.03, bump=0.20, scale=6.0, var=0.025, spec=0.42)
+wbox('sillR', 1.99, 4.45, 1.30, 1.92, 6.80, 7.45, M_SILL)
 # teal wainscot below sills
 wbox('tealL', -4.25, -2.73, 0.0, 1.35, 7.02, 7.42, M_TEAL)
-wbox('tealR', 2.06, 4.45, 0.0, 1.22, 7.02, 7.42, M_TEAL)
+wbox('tealR', 1.99, 4.45, 0.0, 1.30, 7.02, 7.42, M_TEAL)
 for i in range(7):
     xx = 2.10 + i * 0.38
     if xx < 4.4:
-        wbox('tealR_g%d' % i, xx - 0.016, xx + 0.016, 0.0, 1.22, 6.995, 7.02, M_TEAL_D)
+        wbox('tealR_g%d' % i, xx - 0.016, xx + 0.016, 0.0, 1.30, 6.995, 7.02, M_TEAL_D)
 for i in range(4):
     xx = -4.2 + i * 0.38
     wbox('tealL_g%d' % i, xx - 0.016, xx + 0.016, 0.0, 1.35, 6.995, 7.02, M_TEAL_D)
@@ -986,102 +1038,117 @@ gift('gift_g', (-2.10, 8.95, 0.0), (0.50, 0.44, 0.86), M_GIFT_G)
 gift('gift_g2', (-1.88, 8.45, 0.0), (0.38, 0.36, 0.48), M_GIFT_G, ribbon=True)
 gift('gift_o', (-1.32, 8.55, 0.0), (0.34, 0.30, 0.40), M_GIFT_O, ribbon=False)
 
-# ---------------------------------------------------------------- little girl in the right window
-log('girl')
-# measured from the reference (px/unit ~ 89 at her depth)
-GX, GY, GZ = 2.90, 8.10, 2.73
-GH = Vector((GX, GY, GZ)); GR = Vector((0.65, 0.55, 0.62))
+# ---------------------------------------------------------------- little red-haired kid in the right window
+log('kid')
+# Measured on the 9x grid of ref t_0.5 (window depth y~8.05, 87.2 px/unit):
+#   x = (px - 288) / 87.2 ;  z = 1.99 + (512 - py) / 87.2
+def gx(px): return (px - 288.0) / 87.2
+def gz(py): return 1.99 + (512.0 - py) / 87.2
+GX, GY, GZ = gx(525.0), 8.05, gz(428.5)          # 2.718, 2.948
+GR = Vector((0.640, 0.520, 0.490))
+GH = Vector((GX, GY, GZ))
 sph('g_head', GH, GR, M_SKIN2)
 def gface_y(x, z, out=0.0):
     q = 1.0 - ((x - GX) / GR.x) ** 2 - ((z - GZ) / GR.z) ** 2
     return GY - GR.y * math.sqrt(max(q, 0.02)) - out
-# huge round white googly eyes with a smaller dark slate-teal iris, ONE white glint each
-M_GIRL_RING = mat('girl_ring', '#274852', rough=0.35, coat=0.4, spec=0.45)
-M_GIRL_IRIS = mat('girl_iris2', '#14303c', rough=0.30, coat=0.45, spec=0.45)
-M_GIRL_PUP = mat('girl_pupil2', '#081218', rough=0.14, coat=0.7)
-G_R = 0.305
-g_eyes = [((2.515, 2.955), (0.068, -0.020), (-0.105, 0.135), 0.060),
-          ((3.165, 2.970), (-0.052, 0.005), (-0.088, 0.110), 0.050)]
-for i, ((ex, ez), (idx, idz), (odx, odz), gr) in enumerate(g_eyes):
-    ey = gface_y(ex, ez) + 0.040
-    ec = Vector((ex, ey, ez))
-    sph('g_eye%d' % i, ec, G_R, M_EYE_PLAIN)
+
+# warm cream-pink eye whites (not bluish white!), big dark slate-blue irises with a lighter steel rim,
+# one round glint each, irises turned slightly to their left (as in the reference)
+M_G_WHITE = mat('kid_eyewhite', '#f0dcd3', rough=0.10, coat=0.85, coat_r=0.025, spec=0.5)
+M_G_RING = mat('kid_iris_rim', '#46626a', rough=0.38, spec=0.4)
+M_G_IRIS = mat('kid_iris', '#2b3e47', rough=0.32, spec=0.42)
+M_G_PUP = mat('kid_pupil', '#121a1f', rough=0.16, coat=0.6)
+M_G_NOSE = clay('kid_nose', '#de886c', rough=0.5, sss=0.07, bump=0.3, scale=10.0, var=0.04)
+M_G_MOUTH = clay('kid_mouth', '#7a2c1c', rough=0.5, bump=0.15, var=0.04)
+M_G_BLUSH = clay('kid_blush', '#e28e72', rough=0.55, sss=0.05, bump=0.25, scale=10.0, var=0.04)
+M_G_FUR = clay('kid_fur', '#f4e3cb', rough=0.55, sss=0.06, bump=0.45, scale=10.0, var=0.04)
+# (centre px, eye radius, iris offset (world dx,dz) from eye centre, iris outer radius, glint offset + radius)
+g_eyes = [((514.0, 425.5), 0.275, (0.092, -0.006), 0.153, (0.086, 0.057), 0.046),
+          ((567.0, 420.0), 0.260, (0.057, 0.000), 0.140, (0.023, 0.092), 0.040)]
+for i, ((cpx, cpy), er, (idx, idz), ir, (odx, odz), gr_) in enumerate(g_eyes):
+    ex, ez = gx(cpx), gz(cpy)
+    ec = Vector((ex, gface_y(ex, ez) + 0.075, ez))
+    sph('g_eye%d' % i, ec, (er, er * 0.96, er), M_G_WHITE)
     def gdir(dx, dz):
-        v = Vector((dx / G_R, 0.0, dz / G_R)); v.y = -math.sqrt(max(1.0 - v.x * v.x - v.z * v.z, 0.02)); return v.normalized()
+        v = Vector((dx / er, 0.0, dz / er)); v.y = -math.sqrt(max(1.0 - v.x * v.x - v.z * v.z, 0.02)); return v.normalized()
     w = gdir(idx, idz)
-    Ps = ec + w * G_R
-    for nm, rr, th, off, mm in (('g_id%d' % i, 0.154, 0.044, -0.004, M_GIRL_RING),
-                                ('g_ic%d' % i, 0.142, 0.050, 0.002, M_GIRL_IRIS),
-                                ('g_ip%d' % i, 0.092, 0.058, 0.006, M_GIRL_PUP)):
-        sph(nm, Ps + w * off, (rr, rr, th), mm, orient(w))
-    wg = gdir(idx + odx, idz + odz)
-    sph('g_glint%d' % i, ec + wg * (G_R + 0.030), (gr, gr, 0.016), M_GLINT, orient(wg))
-    # thin reddish-brown brow arc peeking from under the fringe
-    pts = []
-    for k in range(7):
-        t = k / 6.0
-        bx = ex - 0.10 + 0.20 * t; bz = ez + 0.345 + 0.030 * math.sin(t * math.pi) - 0.012 * (t - 0.5)
-        pts.append((bx, gface_y(bx, min(bz, 3.30)) - 0.012, bz))
-    tube('g_brow%d' % i, smooth_pts(pts, 14), 0.019, M_GIRLBROW, res=3)
-# nose + little w-smile + subtle flat blush
-sph('g_nose', (2.92, gface_y(2.92, 2.63) - 0.045, 2.63), (0.085, 0.075, 0.072), M_NOSE)
-smp = [(2.62, 2.515), (2.70, 2.468), (2.78, 2.458), (2.86, 2.492), (2.93, 2.462), (3.00, 2.472), (3.05, 2.515)]
-tube('g_smile', smooth_pts([(x, gface_y(x, z) - 0.010, z) for (x, z) in smp], 18), 0.016, M_MOUTH, res=4)
-for nm, bx, bz in (('g_blushL', 2.36, 2.66), ('g_blushR', 3.10, 2.66)):
-    x = bx; z = bz; y = gface_y(x, z, out=-0.004)
+    Ps = ec + Vector((w.x * er, w.y * er * 0.96, w.z * er))
+    Ns = Vector((w.x / er, w.y / (er * 0.96), w.z / er)).normalized()
+    for nm, rr, th, off, mm in (('g_id%d' % i, 1.00 * ir, 0.040, -0.004, M_G_RING),
+                                ('g_ic%d' % i, 0.86 * ir, 0.046, 0.002, M_G_IRIS),
+                                ('g_ip%d' % i, 0.50 * ir, 0.054, 0.006, M_G_PUP)):
+        sph(nm, Ps + Ns * off, (rr, rr, th), mm, orient(Ns))
+    wg = gdir(odx, odz)
+    sph('g_glint%d' % i, ec + Vector((wg.x * er, wg.y * er * 0.96, wg.z * er)) + wg * 0.036, (gr_, gr_, 0.014), M_GLINT, orient(wg))
+# thin reddish-brown brow arcs right under the fringe
+for i, bpx in enumerate((
+        [(504.0, 405.0), (513.0, 400.5), (523.0, 399.0), (535.0, 402.0)],
+        [(553.0, 401.5), (562.0, 398.5), (571.0, 397.5), (580.0, 401.0)])):
+    pts = [(gx(px), 0.0, gz(py)) for (px, py) in bpx]
+    pts = [(x, gface_y(x, z, out=0.010), z) for (x, _, z) in pts]
+    sm = smooth_pts(pts, 14)
+    ctrl = [(p[0], p[1], p[2], 0.017 + 0.008 * math.sin(math.pi * k / 14.0) ** 0.5) for k, p in enumerate(sm)]
+    vary_tube('g_brow%d' % i, ctrl, M_GIRLBROW, res=4)
+# coral round nose, simple happy smile arc, soft flat cheek blushes
+nx_, nz_ = gx(547.0), gz(440.0)
+sph('g_nose', (nx_, gface_y(nx_, nz_) - 0.048, nz_), (0.094, 0.082, 0.082), M_G_NOSE)
+smp = [(532.0, 450.0), (538.0, 454.0), (545.5, 456.0), (553.0, 454.0), (560.0, 448.5)]
+tube('g_smile', smooth_pts([(gx(px), gface_y(gx(px), gz(py)) - 0.009, gz(py)) for (px, py) in smp], 18), 0.0165, M_G_MOUTH, res=4)
+for nm, (bpx, bpy) in (('g_blushL', (498.0, 455.0)), ('g_blushR', (566.0, 451.0))):
+    x = gx(bpx); z = gz(bpy); y = gface_y(x, z, out=-0.006)
     nrm = Vector(((x - GX) / GR.x ** 2, (y - GY) / GR.y ** 2, (z - GZ) / GR.z ** 2)).normalized()
-    sph(nm, (x, y, z), (0.062, 0.050, 0.010), M_BLUSH, orient(nrm))
-# red-coral bubble curls: back cap + two fat rows of plump curls right down to the brows + side columns
+    sph(nm, (x, y, z), (0.088, 0.074, 0.010), M_G_BLUSH, orient(nrm))
+
+# coral bubble curls: one fat row at the brow line + one above it, plus side curls coming down the cheeks
 rsg = random.Random(21)
 curl_cols = (M_GIRLHAIR, M_GIRLHAIR2, M_GIRLHAIR3)
-HC = Vector((2.92, GY + 0.20, 3.58)); HR = Vector((0.74, 0.48, 0.40))
-sph('g_hair_cap', HC, HR, M_GIRLHAIR)
-for k in range(44):
-    ph = rsg.uniform(0, 2 * math.pi); ct = rsg.uniform(0.1, 1.0)
-    st = math.sqrt(1 - ct * ct)
-    d = Vector((st * math.cos(ph), st * math.sin(ph) * 0.9, ct))
-    if d.y < -0.35 and d.z < 0.45:
-        continue
-    p = HC + Vector((d.x * HR.x, d.y * HR.y, d.z * HR.z))
-    rr = rsg.uniform(0.12, 0.155)
-    sph('g_curl%d' % k, p, (rr, rr, rr * 0.95), curl_cols[k % 3])
-for k, bx in enumerate((2.08, 2.34, 2.60, 2.86, 3.12, 3.38)):
-    bz = 3.68 + 0.022 * math.sin(k * 1.7)
-    by = 7.93 + 0.020 * math.cos(k * 2.3)
-    rr = 0.158 + 0.014 * math.sin(k * 2.1)
-    sph('g_fr%d' % k, (bx, by, bz), (rr, rr * 0.95, rr * 0.96), curl_cols[k % 3])
-for k, bx in enumerate((2.21, 2.46, 2.72, 2.98, 3.24, 3.50)):
-    bz = 3.45 + 0.022 * math.sin(k * 1.4 + 1.0)
-    by = 7.81 + 0.020 * math.sin(k * 2.6)
-    rr = 0.152 + 0.012 * math.cos(k * 1.9)
-    sph('g_fr2_%d' % k, (bx, by, bz), (rr, rr * 0.95, rr * 0.95), curl_cols[(k + 1) % 3])
-for k in range(3):
-    sph('g_sl%d' % k, (2.08 - 0.01 * k, 8.04 + 0.02 * k, 3.24 - 0.14 * k), 0.125 - 0.006 * k, curl_cols[k % 3])
-    sph('g_sr%d' % k, (3.50 + 0.01 * k, 8.06 + 0.02 * k, 3.40 - 0.13 * k), 0.122 - 0.006 * k, curl_cols[(k + 2) % 3])
-# small gold star clip in the fringe
-add('g_hair_star', star_mesh(), (2.72, 7.64, 3.66), (math.pi / 2, 0, 0), (0.055, 0.055, 0.26), M_GOLD)
-# red pointed party hat leaning left, cream fur cloud behind-right, little gold bell on its left
-hbt = Vector((2.72, 8.04, 3.86)); hrot = (math.radians(-4), math.radians(-20), 0)
-add('g_hat', cone_mesh(0.0, 36), hbt, hrot, (0.34, 0.34, 0.50), M_GIRLHAT)
-for (ox, oy, oz, r) in ((3.10, 8.38, 3.92, 0.24), (3.36, 8.34, 3.74, 0.22), (3.22, 8.34, 4.10, 0.18),
-                        (3.02, 8.30, 4.06, 0.16), (3.46, 8.30, 3.94, 0.18), (2.96, 8.30, 3.93, 0.14)):
-    sph('g_pom', (ox, oy, oz), (r, r * 0.9, r * 0.95), M_TRIM)
-sph('g_bell', (2.44, 8.02, 3.92), 0.055, M_GOLD)
-# mustard-yellow clay outfit, TWO-BONE arms with round mitten hands, gold chest star
-sph('g_body', (2.86, 8.18, 1.80), (0.72, 0.46, 0.50), M_YELLOW)
-# her right arm (screen-left): upper bone shoulder->elbow at the window corner, forearm bone rising
-# up along the jamb, round mitten hand with thumb resting against her cheek
-sh_p, el_p, wr_p, ha_p = (2.56, 7.98, 1.86), (2.13, 7.84, 2.02), (2.20, 7.72, 2.30), (2.21, 7.69, 2.41)
-tube('g_uparm', smooth_pts([sh_p, (2.33, 7.91, 1.93), el_p], 10), 0.104, M_YELLOW, res=5)
-tube('g_forearm', smooth_pts([el_p, (2.17, 7.79, 2.16), wr_p], 10), 0.094, M_YELLOW, res=5)
-sph('g_elbow', el_p, 0.104, M_YELLOW)
-sph('g_handL', ha_p, (0.115, 0.104, 0.122), M_SKIN2)
-sph('g_thumbL', (2.31, 7.67, 2.43), (0.058, 0.050, 0.062), M_SKIN2)
-# her left arm (screen-right, mostly cut by the frame): two bones hanging down
-tube('g_uparmR', smooth_pts([(3.22, 7.98, 2.04), (3.38, 7.90, 1.88), (3.42, 7.86, 1.72)], 8), 0.100, M_YELLOW, res=5)
-sph('g_handR', (3.43, 7.84, 1.62), 0.105, M_SKIN2)
-add('g_chest_star', star_mesh(), (2.93, 7.80, 2.16), (math.pi / 2, 0, 0), (0.100, 0.100, 0.22), M_GOLD)
-# glowing star + little tree behind her
+sph('g_hair_cap', (gx(527.0), 8.24, 3.40), (0.70, 0.38, 0.28), M_GIRLHAIR2)
+for row, (pxs, zc, yc, rr0) in enumerate((
+        ([483.0, 507.5, 532.0, 558.0, 584.0], gz(382.0), 8.00, 0.146),
+        ([477.0, 503.0, 529.0, 556.0, 583.0], gz(399.0), 7.93, 0.152))):
+    for k, px_ in enumerate(pxs):
+        bx = gx(px_); bz = zc + 0.018 * math.sin(k * 1.7 + row * 2.1)
+        by = yc + 0.025 * math.cos(k * 2.3 + row * 1.3)
+        rr = rr0 + 0.010 * math.sin(k * 2.1 + row)
+        sph('g_curl%d_%d' % (row, k), (bx, by, bz), (rr, rr * 0.93, rr * 0.97), curl_cols[(k + row) % 3])
+# curls coming down the sides of the face (left pair clear, right pair mostly cut by the frame edge)
+for k, (px_, py_, rr) in enumerate(((478.0, 411.0, 0.090), (474.0, 423.0, 0.070),
+                                    (584.0, 412.0, 0.110), (586.0, 426.0, 0.098))):
+    sph('g_sl%d' % k, (gx(px_), 8.00 - 0.02 * k, gz(py_)), (rr, rr * 0.93, rr * 0.97), curl_cols[(k + 1) % 3])
+# tiny gold star clip in the fringe
+add('g_hair_star', star_mesh(), (gx(515.0), 7.875, gz(375.0)), (math.pi / 2, 0, 0), (0.042, 0.042, 0.16), M_GOLD)
+
+# red pointed party hat leaning left: base centre px (520, 357), base radius 0.43, height 0.55, apex -> px (501, 311)
+hb = Vector((gx(520.0), 8.04, gz(357.0)))
+add('g_hat', cone_mesh(0.0, 36), hb, (math.radians(-3), math.radians(-23), 0), (0.43, 0.40, 0.55), M_GIRLHAT)
+apex = hb + Vector((-0.55 * math.sin(math.radians(23)), 0.0, 0.55 * math.cos(math.radians(23))))
+sph('g_bell', apex + Vector((0.0, -0.02, 0.055)), 0.055, M_GOLD)
+# big cream fur / white cap mass behind the red hat on the right (px 512.. beyond frame, py 300..357)
+for nm, (cx, cy, cz, rx_, ry_, rz_) in enumerate((
+        (3.26, 8.26, 4.04, 0.42, 0.34, 0.35),
+        (3.68, 8.28, 4.02, 0.40, 0.34, 0.36),
+        (4.06, 8.30, 4.04, 0.38, 0.34, 0.35),
+        (3.50, 8.24, 4.30, 0.34, 0.30, 0.27),
+        (3.86, 8.25, 4.27, 0.28, 0.26, 0.24),
+        (3.08, 8.23, 4.20, 0.26, 0.24, 0.23))):
+    sph('g_fur%d' % nm, (cx, cy, cz), (rx_, ry_, rz_), M_G_FUR)
+
+# mustard-yellow clay outfit with round shoulders, gold chest star, two-bone raised arm waving at the jamb
+sph('g_body', (GX, 8.14, 1.98), (0.72, 0.46, 0.52), M_YELLOW)
+sh_p, el_p, wr_p, ha_p = (2.42, 7.98, 2.08), (2.13, 7.86, 2.16), (2.16, 7.74, 2.36), (2.19, 7.70, 2.47)
+tube('g_uparm', smooth_pts([sh_p, (2.27, 7.92, 2.12), el_p], 10), 0.102, M_YELLOW, res=5)
+tube('g_forearm', smooth_pts([el_p, (2.14, 7.81, 2.26), wr_p], 10), 0.094, M_YELLOW, res=5)
+sph('g_elbow', el_p, 0.102, M_YELLOW)
+sph('g_handL', ha_p, (0.110, 0.100, 0.116), M_SKIN2)
+sph('g_thumbL', (2.29, 7.68, 2.49), (0.055, 0.048, 0.060), M_SKIN2)
+# her left arm (screen-right, mostly cut by the frame): hanging down along the body
+tube('g_uparmR', smooth_pts([(3.26, 7.96, 2.06), (3.40, 7.90, 1.90), (3.44, 7.87, 1.78)], 8), 0.100, M_YELLOW, res=5)
+sph('g_handR', (3.45, 7.85, 1.69), 0.100, M_SKIN2)
+# gold star on the chest (ref px 533, 490)
+stx, stz = gx(533.0), gz(490.0)
+sty = 8.14 - 0.46 * math.sqrt(max(1.0 - ((stx - GX) / 0.72) ** 2 - ((stz - 1.98) / 0.52) ** 2, 0.05))
+add('g_chest_star', star_mesh(), (stx, sty - 0.015, stz), (math.pi / 2, 0, 0.15), (0.070, 0.070, 0.16), M_GOLD)
+# glowing star + little tree behind the kid
 add('g_minitree', cone_mesh(0.0, 24), (2.90, 8.95, 4.05), (0, 0, 0), (0.28, 0.28, 0.68), M_TREE2)
 add('g_ministar', star_mesh(), (2.80, 8.60, 4.75), (math.pi / 2, 0, 0), (0.16, 0.16, 0.3), mat('ministar', '#fff0c0', rough=0.3, emit='#ffe2a0', es=9.0))
 
