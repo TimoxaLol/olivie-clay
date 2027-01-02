@@ -424,12 +424,12 @@ M_BAG = clay('eyebag', BAG_COL if REDNESS >= 1.2 else '#dca3a3', rough=0.55, sss
 M_WRINK = clay('wrinkle', '#ad716e', rough=0.55, bump=0.1, var=0.05)
 M_BROW = clay('brow', '#60331b', rough=0.50, sss=0.02, bump=0.35, scale=10.0, var=0.05, spec=0.28)
 M_GIRLBROW = clay('girl_brow', '#963f1f', rough=0.5, sss=0.03, bump=0.25, scale=10.0, var=0.05)
-M_MOUTH = clay('mouth', '#6f333d', rough=0.5, bump=0.2, var=0.05)
-M_MOUTHD = mat('mouth_dark', '#3e141c', rough=0.55, spec=0.2)
+M_MOUTH = clay('mouth', '#83474f', rough=0.5, bump=0.2, var=0.05)
+M_MOUTHD = mat('mouth_dark', '#582430', rough=0.55, spec=0.2)
 M_REDDOT = mat('red_dot', '#b01830', rough=0.35, coat=0.5)
 M_WIRE = mat('wire', '#1c2636', rough=0.5, spec=0.2)
-M_HAIR = clay('hair_blonde', '#e2c58a', rough=0.5, sss=0.05, bump=0.35, scale=8.0, var=0.05)
-M_HAIR2 = clay('hair_blonde2', '#d8b878', rough=0.5, sss=0.05, bump=0.35, scale=8.0, var=0.05)
+M_HAIR = clay('hair_blonde', '#e7c987', rough=0.5, sss=0.05, bump=0.35, scale=8.0, var=0.05)
+M_HAIR2 = clay('hair_blonde2', '#ddb970', rough=0.5, sss=0.05, bump=0.35, scale=8.0, var=0.05)
 M_HAT = clay('hat_pink', '#b62b4b', rough=0.44, sss=0.035, bump=0.4, scale=7.0, var=0.06, spec=0.5)
 M_TRIM = clay('trim_white', '#f0e6dc', rough=0.55, sss=0.05, bump=0.5, scale=11.0, var=0.04)
 M_GOLD = mat('gold', '#e8b030', rough=0.22, metal=0.92, spec=0.6)
@@ -456,7 +456,7 @@ M_GIRLHAT = clay('girlhat', '#b0102a', rough=0.30, sss=0.0, bump=0.3, scale=9.0,
 M_YELLOW = clay('yellow_cloth', '#d0842a', rough=0.5, sss=0.02, bump=0.45, scale=9.0, var=0.07)
 M_GIRL_IRIS = mat('girl_iris', '#0f4058', rough=0.35, spec=0.4)
 M_GIRL_PUP = mat('girl_pupil', '#070d14', rough=0.12, coat=0.7)
-M_FRAME = clay('frame_white', '#e4d8c6', rough=0.5, bump=0.25, scale=5.0, var=0.04)
+M_FRAME = clay('frame_white', '#e8dccb', rough=0.5, bump=0.25, scale=5.0, var=0.04, emit='#eadfce', es=0.20)
 M_GOLDTRIM = clay('gold_trim', '#b0802c', rough=0.4, metal=0.7, bump=0.3, scale=22.0, var=0.08, sss=0.0)
 M_REDWOOD = wood('redwood', '#8c2f2b', '#5e1e20', rough=0.5, scale=1.6, axis='X', bump=0.2)
 M_REDBEAM = clay('red_beam', '#7a1c14', rough=0.5, bump=0.25, scale=6.0, var=0.06)
@@ -777,14 +777,14 @@ for j, (bx, bz, sx_, dz) in enumerate(((-0.072, 2.318, 0.6, 0.034), (0.094, 2.30
     tube('bridge%d' % j, pts, 0.0042, M_WRINK, res=2)
 
 # nose (soft pink ball, ref centre px 301, 538 r~25px)
-nx, nz = 0.070, 1.842
-sph('nose', (nx, face_y(nx, nz) - 0.078, nz), (0.136, 0.112, 0.122), M_NOSE)
+nx, nz = -0.030, 1.832
+sph('nose', (nx, face_y(nx, nz) - 0.064, nz), (0.104, 0.100, 0.098), M_NOSE)
 # mouth: two soft mauve lips (ref px 255..338, py 573..592) with a darker crease between them
-mx, mz = P(296, 583, -0.70)
-sph('lipU', (mx, face_y(mx, mz + 0.024) - 0.016, mz + 0.024), (0.228, 0.037, 0.025), M_MOUTH)
-sph('lipD', (mx, face_y(mx, mz - 0.022) - 0.014, mz - 0.022), (0.206, 0.042, 0.030), M_MOUTH)
-mc = [(254, 579), (273, 582), (296, 583), (319, 582), (338, 579)]
-tube('mouth_crease', smooth_pts([(P(px, py, -0.70)[0], face_y(P(px, py, -0.70)[0], P(px, py, -0.70)[1]) - 0.032, P(px, py, -0.70)[1]) for (px, py) in mc], 18), 0.0085, M_MOUTHD, res=3)
+mx, mz = P(296, 581, -0.70)
+sph('lipU', (mx, face_y(mx, mz + 0.020) - 0.014, mz + 0.020), (0.232, 0.034, 0.019), M_MOUTH)
+sph('lipD', (mx, face_y(mx, mz - 0.017) - 0.012, mz - 0.017), (0.205, 0.038, 0.022), M_MOUTH)
+mc = [(254, 577), (273, 580), (296, 581), (319, 580), (338, 577)]
+tube('mouth_crease', smooth_pts([(P(px, py, -0.70)[0], face_y(P(px, py, -0.70)[0], P(px, py, -0.70)[1]) - 0.032, P(px, py, -0.70)[1]) for (px, py) in mc], 18), 0.0060, M_MOUTHD, res=3)
 
 # ---------------------------------------------------------------- hair
 log('hair')
@@ -805,7 +805,7 @@ for li, (pts, rad, ci) in enumerate(locks):
     sm = smooth_pts(p3, 44)
     tube('lock%d' % li, sm, rad, M_HAIR if ci == 0 else M_HAIR2, res=4)
     for k, (x, y, z) in enumerate(sm[::6]):
-        sph('lockl%d_%d' % (li, k), (x, y - 0.008, z), (rad * 0.97, rad * 0.72, rad * 0.94), M_HAIR if (k + li) % 2 == 0 else M_HAIR2)
+        sph('lockl%d_%d' % (li, k), (x, y - 0.003, z), (rad * 0.92, rad * 0.66, rad * 0.90), M_HAIR if (k + li) % 2 == 0 else M_HAIR2)
 # side hair volume + hanging locks
 for nm, sx, rad, pts in (('sideR', 0.95, 0.10, [(0.93, 3.06), (0.995, 2.90), (1.00, 2.75), (0.965, 2.64)]),
                          ('sideL', -0.90, 0.086, [(-0.88, 3.06), (-0.935, 2.90), (-0.93, 2.77), (-0.90, 2.68)])):
@@ -834,9 +834,10 @@ def hat_px(px, py, out=0.012):
         y = hat_y(x, z, out)
     return Vector((x, y, z))
 # metallic gold star sitting on the red dome above the fur brim (ref px 327, 216; 35 px across)
-sp_ = hat_px(327.0, 216.0, 0.0)
+sp_ = hat_px(327.0, 227.0, 0.0)
 sn = Vector(((sp_.x - HAT_C.x) / HAT_R.x ** 2, (sp_.y - HAT_C.y) / HAT_R.y ** 2, (sp_.z - HAT_C.z) / HAT_R.z ** 2)).normalized()
-st = add('hat_star', star_mesh(), sp_ + sn * 0.010, orient(sn), (0.109, 0.109, 0.24), M_GOLD)
+GOLD_STAR = mat('hat_star_gold', '#f0b232', rough=0.34, metal=0.45, spec=0.5, emit='#d8961e', es=0.35)
+st = add('hat_star', star_mesh(), sp_ + sn * 0.010, orient(sn), (0.109, 0.109, 0.24), GOLD_STAR)
 st.rotation_euler.rotate_axis('Z', math.radians(8))
 # pom-pom at the right top
 for (ox, oy, oz, r) in ((0.62, 0.06, 3.84, 0.14), (0.52, 0.05, 3.87, 0.09), (0.71, 0.04, 3.89, 0.09), (0.66, 0.08, 3.77, 0.11)):
@@ -1066,9 +1067,9 @@ def gface_y(x, z, out=0.0):
 # warm cream-pink eye whites, dark slate-blue tall oval irises (slightly lighter steel rim),
 # iris turned just a hair to screen-right, ONE round glint upper-left on each iris (as in the reference)
 M_G_WHITE = mat('kid_eyewhite', '#efd6ca', rough=0.34, coat=0.12, coat_r=0.10, spec=0.28)
-M_G_RING = mat('kid_iris_rim', '#32464f', rough=0.38, spec=0.4)
-M_G_IRIS = mat('kid_iris', '#25363f', rough=0.32, spec=0.42)
-M_G_PUP = mat('kid_pupil', '#0d171c', rough=0.16, coat=0.6)
+M_G_RING = mat('kid_iris_rim', '#26363e', rough=0.44, spec=0.25)
+M_G_IRIS = mat('kid_iris', '#1a2931', rough=0.42, spec=0.25)
+M_G_PUP = mat('kid_pupil', '#070d11', rough=0.30, coat=0.35)
 M_G_NOSE = clay('kid_nose', '#c85940', rough=0.48, sss=0.07, bump=0.3, scale=10.0, var=0.04)
 M_G_MOUTH = clay('kid_mouth', '#6a2214', rough=0.5, bump=0.15, var=0.04)
 M_G_BLUSH = clay('kid_blush', '#e08c72', rough=0.55, sss=0.05, bump=0.25, scale=10.0, var=0.04)
@@ -1103,9 +1104,9 @@ for i, bpx in enumerate((
     ctrl = [(p[0], p[1], p[2], 0.023 + 0.009 * math.sin(math.pi * k / 14.0) ** 0.5) for k, p in enumerate(sm)]
     vary_tube('g_brow%d' % i, ctrl, M_GIRLBROW, res=4)
 # coral round nose, simple happy smile arc, soft flat cheek blushes
-nx_, nz_ = Pk(545.0, 441.0, 7.53)
-sph('g_nose', (nx_, gface_y(nx_, nz_) - 0.045, nz_), (0.135, 0.115, 0.125), M_G_NOSE)
-smp = [(534.0, 450.5), (539.5, 453.8), (546.0, 455.2), (552.5, 453.8), (558.0, 450.5)]
+nx_, nz_ = Pk(549.5, 440.0, 7.53)
+sph('g_nose', (nx_, gface_y(nx_, nz_) - 0.040, nz_), (0.128, 0.110, 0.118), M_G_NOSE)
+smp = [(532.5, 449.8), (538.5, 454.3), (545.5, 456.0), (552.5, 454.3), (559.0, 449.6)]
 sp_ = []
 for (px, py) in smp:
     x, z = Pk(px, py, 7.50)
@@ -1171,7 +1172,7 @@ sph('g_handR', (3.46, 7.85, 1.67), 0.095, M_SKIN2)
 # gold star on the chest (ref px 543, 491)
 stx, stz = Pk(543.0, 491.0, 8.0)
 sty = BGY - 0.46 * math.sqrt(max(1.0 - ((stx - BGX) / 0.64) ** 2 - ((stz - BGZ) / 0.50) ** 2, 0.05))
-M_CHESTSTAR = mat('chest_star', '#c27c26', rough=0.30, metal=0.78, emit='#6a3d0a', es=0.35)
+M_CHESTSTAR = mat('chest_star', '#d4902c', rough=0.30, metal=0.70, emit='#8a520f', es=0.45)
 add('g_chest_star', star_mesh(), (stx, sty - 0.018, stz), (math.pi / 2, 0, 0.15), (0.105, 0.105, 0.20), M_CHESTSTAR)
 # glowing star + little tree behind the kid (ref star px 526, 271 ; tree px 500..528, py 290..335)
 add('g_minitree', cone_mesh(0.0, 24), (2.80, 8.95, 4.05), (0, 0, 0), (0.28, 0.28, 0.68), M_TREE2)
