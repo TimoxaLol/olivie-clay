@@ -133,8 +133,8 @@ VeinN = np.clip(Vein, 0.0, 1.0)
 halo_soft = np.clip(Vhalo * 0.34 * iris_guard, 0.0, 1.0)
 
 # ----------------------------------------------------------------- compose RGBA
-C0 = np.array([0.925, 0.905, 0.940])    # clean clay white, a hair cool/lilac
-C1 = np.array([0.845, 0.640, 0.675])    # rose blush
+C0 = np.array([0.895, 0.866, 0.910])    # clean clay white, a hair cool/lilac
+C1 = np.array([0.820, 0.600, 0.650])    # rose blush
 C2 = np.array([0.700, 0.310, 0.370])    # capillary pink-red
 pink_amt = np.clip(pink * 0.72 + halo_soft * 0.70, 0.0, 1.0)
 rgb = C0[None, None, :] + (C1 - C0)[None, None, :] * pink_amt[..., None]
