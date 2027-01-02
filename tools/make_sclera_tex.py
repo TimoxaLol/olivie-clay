@@ -46,14 +46,14 @@ def fbm_lonlat(seed, k_max=5, n=10):
 
 # ----------------------------------------------------------------- blush fields
 # 1) rose creeping in from the limbus all around (stronger low & at the corners)
-per = smooth(ANG, 52.0, 86.0)
+per = smooth(ANG, 46.0, 82.0)
 # 2) the two eye corners: |lon| 55..95 deg, lat around the horizontal axis (-42..+22)
-corn = smooth(np.abs(LON), 56.0, 92.0) * (1.0 - smooth(np.abs(LAT + 10.0), 26.0, 52.0))
+corn = smooth(np.abs(LON), 50.0, 88.0) * (1.0 - smooth(np.abs(LAT + 10.0), 30.0, 58.0))
 # 3) a soft rose pool in the lower sclera (where the lower lid meets the eye)
-low = (1.0 - smooth(ANG, 50.0, 82.0)) * smooth(-LAT, 18.0, 46.0) * (1.0 - smooth(np.abs(LON), 30.0, 62.0))
+low = (1.0 - smooth(ANG, 44.0, 78.0)) * smooth(-LAT, 14.0, 42.0) * (1.0 - smooth(np.abs(LON), 34.0, 68.0))
 blot = 0.5 + 0.5 * fbm_lonlat(11, 4, 9)
-pink = 0.42 * per + 0.70 * corn * (0.50 + 0.50 * blot) + 0.34 * low
-pink *= smooth(ANG, 30.0, 44.0)          # keep the area right around the iris clean
+pink = 0.50 * per + 0.85 * corn * (0.55 + 0.45 * blot) + 0.46 * low
+pink *= smooth(ANG, 26.0, 40.0)          # keep the area right around the iris clean
 pink *= np.clip(0.88 + 0.20 * fbm_lonlat(12, 9, 12), 0.65, 1.08)
 pink = np.clip(pink, 0.0, 1.0)
 
@@ -127,19 +127,19 @@ def gblur(a, sigma):
 
 Vsharp = gblur(V, 0.55)
 Vhalo = gblur(V, 2.6)
-iris_guard = smooth(ANG, 33.0, 43.0)
-Vein = np.clip((Vsharp * 1.30 + Vhalo * 0.30) * iris_guard, 0.0, 1.25)
+iris_guard = smooth(ANG, 30.0, 41.0)
+Vein = np.clip((Vsharp * 1.65 + Vhalo * 0.42) * iris_guard, 0.0, 1.4)
 VeinN = np.clip(Vein, 0.0, 1.0)
-halo_soft = np.clip(Vhalo * 0.34 * iris_guard, 0.0, 1.0)
+halo_soft = np.clip(Vhalo * 0.48 * iris_guard, 0.0, 1.0)
 
 # ----------------------------------------------------------------- compose RGBA
-C0 = np.array([0.895, 0.866, 0.910])    # clean clay white, a hair cool/lilac
-C1 = np.array([0.820, 0.600, 0.650])    # rose blush
-C2 = np.array([0.700, 0.310, 0.370])    # capillary pink-red
-pink_amt = np.clip(pink * 0.72 + halo_soft * 0.70, 0.0, 1.0)
+C0 = np.array([0.870, 0.835, 0.890])    # clean clay white, a hair cool/lilac
+C1 = np.array([0.810, 0.575, 0.630])    # rose blush
+C2 = np.array([0.720, 0.250, 0.310])    # capillary pink-red
+pink_amt = np.clip(pink * 0.85 + halo_soft * 0.85, 0.0, 1.0)
 rgb = C0[None, None, :] + (C1 - C0)[None, None, :] * pink_amt[..., None]
 rgb = rgb + (C2[None, None, :] - rgb) * VeinN[..., None]
-alpha = np.clip(pink_amt * 0.72 + VeinN * 0.90 + halo_soft * 0.22, 0.0, 1.0)
+alpha = np.clip(pink_amt * 0.80 + VeinN * 1.00 + halo_soft * 0.25, 0.0, 1.0)
 
 out = np.zeros((H, W, 4), dtype=np.float64)
 out[..., :3] = np.clip(rgb, 0.0, 1.0)
